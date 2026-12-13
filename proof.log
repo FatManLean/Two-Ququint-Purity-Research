@@ -1,0 +1,4 @@
+PASS Counter({0: 160, 3: 80}) and 5760 Gram bounds
+Exact profile coverage 32232 supplied 32232
+Directional passes 768 equality checks 50
+PASS 3250567625 directional tests

@@ -1,0 +1,25 @@
+Independent reproduction of the directional scan (own code, own gauges)
+Sat Dec 12 23:31:26 UTC 2026
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.13.18
+Commands: python3 independent_prep.py; g++ -O3 -march=native -std=c++17 -fopenmp independent_scan.cpp -o independent_scan; OMP_NUM_THREADS=2 ./independent_scan
+Columns: support size, profile orderings, grids before slopes, directional tests, directional passes
+9 0 0 0 0
+10 6 450 3750 0
+11 21 825 20625 0
+12 39 4200 105000 0
+13 69 15375 646875 0
+14 153 43750 2393750 0
+15 398 157375 11721875 0
+16 824 410375 39146875 0
+17 1483 1001375 108971875 0
+18 2690 2189625 262153125 0
+19 3812 3591625 440653125 0
+20 4819 4730000 589275000 0
+21 5974 5405000 672425000 0
+22 5592 4599625 574953125 0
+23 3888 2891625 361453125 0
+24 1815 1073250 134156250 0
+25 649 419906 52488250 768
+TOTAL tests 3250567625  passes 768  passes with holes 0
+completions examined 19200, within cutoff 50, with zero interior sum 50, degree<=3 50, passing determinant test 50, distinct states 50
