@@ -71,3 +71,7 @@ The initial upload generated a file named `jobs` while the optional checker read
 For a separate coverage audit, run `python3 coverage.py` with Python 3.10+ and NumPy. Allow about 1 GB of free memory. The audit expands the saved 32,232 orderings under the profile transformations, then compares the union size to a count obtained by weighting all eligible multisets by their numbers of distinct orderings. Both give 12,191,841. An upper bound on the score of each saved ordering and invariance under the transformations give inclusion. A lower bound on the score of every multiset gives an upper bound on the total population. Equality certifies coverage at this stage. The audit also reconstructs all 7,776 raw rows, checks two-point affine interpolation and checks all 3,125 row-constant vectors.
 
 The coverage audit uses the same mathematical decomposition as the main proof. It tests the profile reduction and local choices. A fully independent verification of the entire proof remains open. The continuous neighborhoods have a small radius and give no global covering.
+
+## License
+
+Code: [MIT](LICENSE-MIT). Data files and logs: CC BY 4.0. See [LICENSE](LICENSE) for scope. The written proof is not covered by these licenses.
