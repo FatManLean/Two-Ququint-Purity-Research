@@ -16,7 +16,9 @@ The computer-assisted argument gives two possible outcomes. The cubic states spe
 
 **Update, 23 December 2026.** Any bound above $1/13$ for all states is equivalent to showing that no SIC covariant under the two-ququint Weyl group exists. A new note proves that such a SIC, if it existed, could have no nontrivial unitary Clifford symmetry. The involutions are excluded by a short field-theory argument. The other cases are handled by a computer classification and eight sum-of-squares certificates. In 10,000 random searches over all states, nothing went below $49/625$. See [the SIC symmetry note](sic-symmetry/Symmetry.md).
 
-[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [Cubic-twisted families](cubic-twist-family/Family.md) · [SIC symmetry](sic-symmetry/Symmetry.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
+**Paper, 23 December 2026.** All of the results above are collected in one paper: [two-ququint-purity.pdf](paper/two-ququint-purity.pdf) (LaTeX source alongside).
+
+[Paper (PDF)](paper/two-ququint-purity.pdf) · [Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [Cubic-twisted families](cubic-twist-family/Family.md) · [SIC symmetry](sic-symmetry/Symmetry.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
 
 ## Relation to earlier work
 

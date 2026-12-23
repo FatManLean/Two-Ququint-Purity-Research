@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Computer-assisted results on the two-ququint stabilizer purity conjecture},
+  pdfauthor={FatManLean},
+  pdfsubject={Stabilizer purity, stabilizer Renyi entropy, two ququints, SIC},
+  pdfkeywords={stabilizer entropy, magic, ququint, Weyl-Heisenberg, SIC, sum of squares},
+  pdfcreator={FatManLean},
+  pdfproducer={pdfLaTeX}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1|#2\rangle}
+\newcommand{\repo}{\url{https://github.com/FatManLean/Two-Ququint-Purity-Research}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+
+\title{Computer-assisted results on the\\ two-ququint stabilizer purity conjecture}
+\author{FatManLean\\[2pt]
+\small Independent researcher\\
+\small \repo}
+\date{23 December 2026\\[4pt]\small Research draft. Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a pure state $\psi$ of two ququints ($\C^5\otimes\C^5$), let $P(\psi)=\frac1{25}\sum_W|\ip{\psi}{W\psi}|^4$, summed over the 625 two-ququint Weyl operators. Its negative logarithm is the stabilizer 2-R\'enyi entropy. It is conjectured that $\min P=49/625$, attained by cubic phase states. The best bound known for all states is $P\ge1/13$, and it is attained exactly by fiducials of a SIC that is covariant under the two-ququint Weyl group. We collect six computer-assisted results.
+(i)~For equal-magnitude states with fifth-root-of-unity phases on any support, $P>21/250$ except at the cubic states, where $P=49/625$.
+(ii)~$P\ge49/625$ within angle $1/21$ of any such state, in any Clifford basis.
+(iii)~The conjecture holds, with equality on exactly 120 rays, on a 7-dimensional symmetric subspace that contains the cubic minimizers.
+(iv)~It holds on every 5-dimensional ``cubic-twisted line'' subspace, by exact certificates over $\Q(\omega)$.
+(v)~No degree-12 sum-of-squares identity $PN^2-cN^6=\sum q_i^2$ exists for $c>0.0769266$, barely above $1/13$.
+(vi)~A Weyl-covariant SIC fiducial, if one exists, has no nontrivial unitary Clifford symmetry.
+In 10,000 random local minimizations no value below $49/625$ was found. The conjecture for all states remains open. Every result comes with verification code and certificates in a public repository.
+\end{abstract}
+
+\section{Introduction}
+
+Stabilizer R\'enyi entropies~\cite{LOH22} measure how far a pure state is from the set of stabilizer states. For a system of total dimension $D$ they are built from the Weyl expectation values $c_\psi(W)=\ip{\psi}{W\psi}$. For two ququints, $D=25$, and the 2-R\'enyi version is $M_2(\psi)=-\ln P(\psi)$ with
+\begin{equation}\label{eq:P}
+P(\psi)=\frac1{25}\sum_{W}|c_\psi(W)|^4 .
+\end{equation}
+Knipfer, Roman, Matcheva and Matchev~\cite{KRMM26} conjecture that the maximal $M_2$ for two qudits of prime dimension $d$ is $\ln\bigl(d^4/(2d^2-1)\bigr)$. That is, $\min P=(2d^2-1)/d^4$. This gives $7/16$ for $d=2$, $17/81$ for $d=3$, and
+\[
+\min_\psi P(\psi)\overset{?}{=}\frac{49}{625}=0.0784\qquad(d=5).
+\]
+The ququint value is supported numerically~\cite{KRMM26}. The question is listed on the Left to Solve problem board~\cite{LTS}.
+
+The basic obstacle is the following. By Parseval and Cauchy--Schwarz, $P\ge1/13=0.07692\ldots$ for every state, and equality holds exactly for fiducials of a SIC~\cite{RBSC04} that is covariant under the two-ququint Weyl group $\Z_5^4$ (Proposition~\ref{prop:sic}). The existence of such a SIC is open. So any bound strictly above $1/13$ for all states is equivalent to proving that none exists.
+
+This paper collects partial results, summarized in Table~\ref{tab:summary}. All of them are computer-assisted. Each has a verifier, saved output and, where relevant, a certificate file in the repository~\cite{repo}. Section~\ref{sec:repro} describes what each check establishes and how to rerun it.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scope & Statement & Method & \S\\
+\midrule
+Fifth-root phase states & $P>21/250$ off cubic states & exact finite scan & \ref{sec:gap}\\
+Within angle $1/21$ of them & $P\ge49/625$ & exact check, estimates & \ref{sec:local}\\
+A 7-dimensional subspace & $P\ge49/625$, 120 minimizers & SOS (rigorous float) & \ref{sec:s3}\\
+Cubic-twisted line subspaces & $P\ge49/625$ & SOS, exact over $\Q(\omega)$ & \ref{sec:twist}\\
+Degree-12 SOS certificates & cannot exceed $0.0769266$ & dual certificate & \ref{sec:barrier}\\
+Weyl-covariant SIC fiducials & no unitary Clifford symmetry & proof, classification, SOS & \ref{sec:sic}\\
+\bottomrule
+\end{tabular}
+\caption{Summary of results.}\label{tab:summary}
+\end{table}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Weyl operators and purity}
+
+Let $V=\F_5^2$, $\omega=e^{2\pi i/5}$, and identify $\C^{25}$ with functions $V\to\C$. Let $(X^a\psi)(x)=\psi(x-a)$ and $(Z^b\psi)(x)=\omega^{b\cdot x}\psi(x)$. For $w=(a,b)\in\F_5^4$ put
+\[
+W_w=\omega^{3a\cdot b}X^aZ^b ,
+\]
+where $3=2^{-1}$ in $\F_5$. With this choice $W_{-w}=W_w^\dagger$. The symplectic form is $[w,w']=a\cdot b'-b\cdot a'$. Write $c_\psi(w)=\ip{\psi}{W_w\psi}$ and $A_w(\psi)=|c_\psi(w)|^2$.
+
+$P$ does not depend on the phases chosen for the $W_w$. It is invariant under the Clifford group (unitaries that permute the $W_w$ up to phases) and under complex conjugation. The Clifford group acts on $\F_5^4$ through $Sp(4,5)$, which has order $9{,}360{,}000$.
+
+\subsection{A four-point formula}
+
+\begin{proposition}\label{prop:R}
+For every $\psi\in\C^{25}$,
+\[
+P(\psi)=\sum_{u,v\in V}|R(u,v)|^2,\qquad R(u,v)=\sum_{x\in V}\psi_x\psi_{x+u+v}\overline{\psi_{x+u}\psi_{x+v}} .
+\]
+\end{proposition}
+
+\begin{proof}
+Up to a phase, $c_\psi(a,b)=\sum_y\overline{\psi_{y+a}}\psi_y\omega^{b\cdot y}$. Summing the fourth power of its modulus over $b$ gives
+\[
+25\sum_{x_1+x_2=x_3+x_4}\psi_{x_1}\psi_{x_2}\psi_{x_3+a}\psi_{x_4+a}\overline{\psi_{x_1+a}\psi_{x_2+a}\psi_{x_3}\psi_{x_4}} .
+\]
+Summing over $a$ and dividing by 25 gives $P$. The substitution
+\[
+(x_1,x_2,x_3,x_4,a)=(x,\ y+u,\ x+u,\ y,\ v)
+\]
+is a bijection onto the terms of $\sum_{u,v}R(u,v)\overline{R(u,v)}$, expanded over $x$ and $y$.
+\end{proof}
+
+All verifiers rebuild $P$ from this formula and check it against the definition~\eqref{eq:P} at random points.
+
+\subsection{\texorpdfstring{The bound $1/13$ and SICs}{The bound 1/13 and SICs}}
+
+\begin{proposition}\label{prop:sic}
+For a unit vector $\psi$,
+\[
+P(\psi)-\frac1{13}=\frac1{25}\sum_{w\ne0}\Bigl(A_w(\psi)-\frac1{26}\Bigr)^2\ \ge0 .
+\]
+Equality holds exactly when $A_w(\psi)=1/26$ for all $w\ne0$. That is, $\psi$ is a fiducial vector of a SIC covariant under $\{W_w\}$.
+\end{proposition}
+
+\begin{proof}
+The $W_w/5$ form an orthonormal basis of operators, so $\sum_wA_w=25\tr\rho^2=25$ and $\sum_{w\ne0}A_w=24$. Expanding the square gives $\sum_{w\ne0}(A_w-\frac1{26})^2=\sum_{w\ne0}A_w^2-\frac{12}{13}$. Since $A_0=1$, $\frac1{25}\bigl(\sum_{w\ne0}A_w^2-\frac{12}{13}\bigr)=P-\frac1{25}-\frac{12}{325}=P-\frac1{13}$. The overlaps of $\{W_w\psi\}$ have constant modulus $1/\sqrt{26}=1/\sqrt{D+1}$ exactly in the equality case, which is the SIC condition~\cite{RBSC04}.
+\end{proof}
+
+The unit sphere is compact, so the minimum of $P$ is attained. Hence $\min P>1/13$ if and only if no such SIC exists.
+
+\subsection{Cubic states}\label{sec:cubic}
+
+For a polynomial $f:V\to\F_5$ of degree at most $3$, the \emph{cubic state} is $\omega^{f}/5$. Write its homogeneous cubic part as $H(x,y)=Ax^3+Bx^2y+Cxy^2+Dy^3$, and for $u=(i,j)\in V$ let
+\[
+B_u=\begin{pmatrix}6Ai+2Bj&2Bi+2Cj\\2Bi+2Cj&2Ci+6Dj\end{pmatrix}\in M_2(\F_5).
+\]
+The \emph{determinant test} asks that $\det B_u\ne0$ for every $u\ne0$. Of the 625 homogeneous cubics, 240 pass.
+
+\begin{proposition}\label{prop:cubic}
+If $f$ passes the determinant test, then $P(\omega^f/5)=49/625$.
+\end{proposition}
+
+\begin{proof}
+For $u,v\ne0$ the second difference $f(x+u+v)-f(x+u)-f(x+v)+f(x)$ is affine in $x$ with linear part $B_uv$. Since $B_uv\ne0$, character orthogonality gives $R(u,v)=0$. If $u=0$ or $v=0$, then $|R(u,v)|=1/25$. There are $1+2\cdot24=49$ such pairs, so $P=49/625$.
+\end{proof}
+
+Equivalently, $A_w=1/25$ on the 600 labels $w=(a,b)$ with $a\ne0$, and $A_w=0$ on the 24 nonidentity diagonal labels.
+
+\section{A purity gap for fifth-root phase states}\label{sec:gap}
+
+\subsection{Statement}
+
+Fix a nonempty support $S\subseteq V$ of size $k$ and any $f:S\to\F_5$, and let
+\[
+z=k^{-1/2}\,\mathbf 1_S\,\omega^{f}.
+\]
+Up to a global phase there are $(6^{25}-1)/5=5{,}686{,}057{,}605{,}985{,}940{,}275$ such rays in a fixed basis.
+
+\begin{theorem}[computer-assisted]\label{thm:gap}
+If $k=25$ and $f$ is a polynomial of degree at most $3$ that passes the determinant test, then $P(z)=49/625$. In every other case
+\[
+P(z)>\frac{21}{250}=0.084 .
+\]
+\end{theorem}
+
+The cubic cases account for $240\cdot5^5=750{,}000$ equality rays, counted before identifying Clifford equivalents. The first version of this result used the cutoff $2/25$. Desk note~2497233 by rough93 on the Left to Solve board~\cite{LTSdesk} had previously reported a strict bound above $49/625$ for support sizes 1--18.
+
+\begin{proposition}[almost sharp]
+Remove one coordinate from a cubic case and renormalize. The purity is exactly $581/6912=0.08405\ldots$ when the homogeneous cubic has no projective root (160 cubics), and $2339/27648=0.08459\ldots$ when it has three (80 cubics).
+\end{proposition}
+
+So the second-lowest value of $P$ on this family lies in $(0.084,\,581/6912]$. We do not prove that it equals $581/6912$.
+
+\subsection{Directional decomposition}
+
+Let $F=\sqrt k\,z$, $C_u=|S\cap(S-u)|$, $d=k(k-1)$ and $\mu=d/24$, the mean of $C_u$ over $u\ne0$. By Proposition~\ref{prop:R},
+\[
+k^4P=k^2+2\sum_{u\ne0}C_u^2+\sum_{u,v\ne0}|R_F(u,v)|^2 .
+\]
+For a direction $L$ (a 1-dimensional subspace of $V$), choose coordinates with $L$ horizontal and write $1,2$ for the steps $(1,0),(2,0)$. Define
+\[
+E_L=\sum_{i=1,2}(C_i-\mu)^2+|R(1,1)|^2+2|R(1,2)|^2+|R(2,2)|^2+\sum_{i=1,2}\sum_{t=1,2}\sum_{s=0}^4|R(i,(s,t))|^2 .
+\]
+Each pair of parallel steps is charged in full to its direction, and each independent pair is split equally between its two directions. Accounting for the signs of the steps gives
+\[
+k^4P=k^2+\frac{d^2}{12}+4\sum_LE_L ,
+\]
+the sum running over the six directions. Consequently a state with $P\le21/250$ has a direction with
+\begin{equation}\label{eq:dir}
+k^2+\frac{d^2}{12}+24E_L\le\frac{21k^4}{250}.
+\end{equation}
+For $k\le6$ the left side already exceeds the right side (at $k=6$, $111>108.864$). So only $7\le k\le25$ needs checking.
+
+\subsection{The finite check}
+
+After a linear change of coordinates the witness direction is horizontal. Each row of the grid is recorded by a \emph{profile}: its occupied count, three five-bin histograms of second differences at the step pairs $(1,1),(1,2),(2,2)$, and its two horizontal intersection counts. Profiles add over rows. The profile does not change if a row-specific affine function is added to the phases. The verifier enumerates multisets and orderings of row profiles. It reduces them by horizontal dilations, conjugation, global quadratic phases, affine maps of the row index, shears and translations. It then tests every remaining grid against~\eqref{eq:dir}. Squared moduli of histogram sums at $\omega$ lie in $\Z[\sqrt5]$, via $2|\sum_ih_i\omega^i|^2=2n_0-n_1-n_2+(n_1-n_2)\sqrt5$ with $n_j=\sum_ih_ih_{i+j}$. All comparisons are exact integer comparisons with 128-bit products. Every grid that passes, with or without holes, is completed by restoring row constants (25 completions each) and tested against the full sum. The details, including why each reduction keeps a representative of every possible violation, are in \texttt{SupportGap.md} and \texttt{tighter-gap/TighterGap.md}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & cutoff $2/25$ & cutoff $21/250$\\
+\midrule
+Profile orderings needing a transverse scan & 32,232 & 342,821\\
+Directional tests & 3,250,567,625 & 21,291,642,250\\
+Directional passes (with holes) & 768 (0) & 788 (20)\\
+Completions examined & 19,200 & 19,700\\
+Completions at or below the cutoff & 50, all at $49/625$ & 50, all at $49/625$\\
+\bottomrule
+\end{tabular}
+\caption{Counts from the finite scan. At cutoff $2/25$, supports $k\le8$ are excluded by hand. At $21/250$, supports $k\le6$ are excluded by hand.}
+\end{table}
+
+Two separate implementations reproduce these counts at each cutoff. They share the mathematical reduction, so their agreement checks the computation, not the reduction. An independent coverage audit (\texttt{coverage.py}) checks that the saved orderings at cutoff $2/25$ cover all $12{,}191{,}841$ eligible ordered profiles.
+
+\section{A neighbourhood of the fifth-root phase states}\label{sec:local}
+
+\begin{theorem}[computer-assisted]\label{thm:local}
+Let $\psi$ be a unit vector. Suppose some state $z$ of Section~\ref{sec:gap}, in some Clifford basis, satisfies $\arccos|\ip{z}{\psi}|\le1/21$. Then $P(\psi)\ge49/625$, with equality only on the ray of a cubic case.
+\end{theorem}
+
+\begin{proof}[Outline]
+\emph{Near a cubic ray.} Write $\psi=(\varphi+th)/\sqrt{1+t^2}$ with $\varphi$ a passing cubic state and $h$ a unit vector orthogonal to $\varphi$. The angle bound gives $0\le t\le\tan(1/21)<0.0477$. Let $O$ be the labels with nonzero translation and $Z$ the nonidentity diagonal labels. Weyl--Parseval gives
+\[
+25\Bigl(P(\psi)-\frac{49}{625}\Bigr)=\|A(\psi)-A(\varphi)\|^2-\frac2{25}\sum_{w\in Z}A_w(\psi).
+\]
+Let $a=c_\varphi$, $T_w=\ip{\varphi}{W_wh}+\ip{h}{W_w\varphi}$ and $L=2\operatorname{Re}(\bar aT)$. Expand $h/\varphi$ in characters and use rectangle centres. The linear bound $25\|L\|_O^2\ge64$ then reduces to a finite matrix inequality, $\sum\ell^T\ell\succeq32I$, for every passing cubic and every nonzero frequency. The program \texttt{local32.py} checks it exactly in $\Z[(1+\sqrt5)/2]$. With $\|T\|_2=\sqrt{50}$, $\|T\|_\infty\le2$, $\|c_h\|_2=5$ and $\|c_h\|_\infty\le1$, the first term dominates the second whenever
+\[
+\frac85-t(2\sqrt{50}+4)-2t^2\sqrt{50}-6t^3>\sqrt{2/25}\,(1+t^2)(2+5t).
+\]
+The left side decreases and the right side increases in $t$. At $t=0.0477$ they are $0.7017\ldots$ and $0.6345\ldots$.
+
+\emph{Near any other ray.} Let $\mathcal D(\psi)=\|(A_w-\frac1{26})_{w\ne0}\|_2=\sqrt{25P-25/13}$. On the sublevel set $P\le21/250$, $\mathcal D^2\le23/130$. Along a unit-speed geodesic $z(\theta)$ with tangent $h\perp z$, let $T=\frac{d}{d\theta}c_{z(\theta)}$. Then $\sum|T|^2=50$, and
+\[
+\sum|T|^4\le16\sum_wA_w(z)A_w(h)\le16\bigl(1+\tfrac{24}{26}+\sqrt{24}\,\mathcal D\bigr),
+\]
+using $\sum_w|\ip{h}{W_wz}|^4=\sum_wA_w(z)A_w(h)$ and Cauchy--Schwarz. Hence
+\[
+\|\dot A\|_2^2\le4\sum_wA_w|T_w|^2\le4\Bigl(\frac{50}{26}+4\sqrt{\tfrac{23}{130}}\sqrt{1+\tfrac{24}{26}+\sqrt{\tfrac{552}{130}}}\Bigr)<21.13<4.6^2 .
+\]
+By Theorem~\ref{thm:gap}, a non-cubic grid ray has $P>21/250$. Any geodesic from it to the set $P\le49/625$ (where $\mathcal D^2\le12/325$) must, after its last crossing of $P=21/250$, have length at least $(\sqrt{23/130}-\sqrt{12/325})/4.6>0.0496>1/21$.
+\end{proof}
+
+These neighbourhoods do not cover the projective space.
+
+\section{The conjecture on a 7-dimensional subspace}\label{sec:s3}
+
+Identify $V$ with $\F_{25}=\F_5[s]/(s^2-2)$ by $(x_0,x_1)\mapsto x_0+x_1s$. Let $\zeta\in\F_{25}^*$ have order 3, and let
+\[
+V_7=\{z\in\C^{25}:\ z_{\zeta x}=z_x\ \text{and}\ z_{x^5}=z_x\ \text{for all }x\}.
+\]
+Both maps are linear permutations of the grid, hence Clifford symmetries. The orbits of $\langle\zeta,\text{Frobenius}\rangle$ on $\F_{25}$ are $\{0\}$ and six orbits on $\F_{25}^*$, so $\dim V_7=7$. The cubic state $\omega^{\Tr(x^3)}/5$ lies in $V_7$. Its cubic part $2x_0^3+2x_0x_1^2$ passes the determinant test.
+
+\begin{theorem}[computer-assisted]\label{thm:s3}
+Every unit $\psi\in V_7$ has $P(\psi)\ge49/625$. Equality holds on exactly 120 rays, and each is a Clifford image of a cubic state.
+\end{theorem}
+
+The 120 minimizers form one orbit of $\omega^{\Tr(x^3)}/5$ under complex conjugation and the Clifford operations $J$ (the Fourier transform for the trace pairing), $x\mapsto\mu x$ with $\mu$ of order 12, and the quadratic phase $\omega^{x^6}$.
+
+\begin{proof}[Outline]
+Fix $c_r=0.99774>\cos^2(1/21)$. Call $\psi$ \emph{near} if $|\ip{m}{\psi}|^2>c_r$ for one of the 120 minimizers $m$, and \emph{far} otherwise. Near states are covered by Theorem~\ref{thm:local}. For far states, a degree-8 sum-of-squares certificate with localizing multipliers $G_m=c_rN-|\ip{m}{\cdot}|^2$ proves
+\[
+P(\psi)\ge0.078400997785>\frac{49}{625}.
+\]
+The certificate has 15 positive definite Gram blocks and four positive definite $3\times3$ multipliers, over the 1,183 symmetry classes of degree-$(4,4)$ monomials. Positivity is established by a floating-point Cholesky test with Higham's backward-error bound, as in Rump's method~\cite{Hig02,Rum06}. The identity residual is at most $2.3\times10^{-9}$ after weighting each class by its largest possible monomial value.
+\end{proof}
+
+On $V_7$ the plain degree-8 relaxation converges numerically to $49/625$. Its optimal face contains measures on four orbits of minimizers under the monomial symmetries, and this is how the 120 minimizers were found. The true minimum on the far region is numerically about $0.07859$.
+
+\section{The conjecture on cubic-twisted line subspaces}\label{sec:twist}
+
+\begin{theorem}[computer-assisted, exact]\label{thm:twist}
+Let $c:V\to\F_5$ be a polynomial of degree at most $3$, and let $L\subset V$ be a line through $0$. Every unit vector of the form
+\[
+\psi(x)=\omega^{c(x)}g(x),\qquad g\ \text{constant on each coset of }L,
+\]
+has $P(\psi)\ge49/625$.
+\end{theorem}
+
+For fixed $(c,L)$ these vectors form a 5-dimensional subspace. Taking $g$ constant gives the cubic state, so every cubic state lies in six such subspaces. The bound extends to every Clifford image.
+
+\emph{Reduction.} A linear permutation moves $L$ to the first axis. Write $c=f+q+h$ with $f=c_0s^3+c_1s^2t+c_2st^2$, $q$ the terms of degree at most 2 that contain $s$, and $h$ a function of $t$ alone. The factor $\omega^{h}$ is absorbed into $g$. The diagonal phase $\omega^q$ is a Clifford unitary. So it suffices to bound $P$ on
+\[
+T_f=\{\omega^{f(s,t)}g(t):g\in\C^5\}.
+\]
+Maps $(s,t)\mapsto(\lambda s+\kappa t,\mu t)$ with $\lambda\mu\ne0$, together with complex conjugation, split the 125 forms $f$ into six orbits.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Class $(c_0,c_1,c_2)$ & Forms & Bound proved & Rays found with $P$ equal to the bound\\
+\midrule
+$(1,0,1)$ & 40 & $49/625$ & 75 cubic-state rays\\
+$(1,0,2)$ & 40 & $49/625$ & 50 cubic-state rays\\
+$(0,1,0)$ & 20 & $49/625$ & 50 cubic-state rays\\
+$(1,0,0)$ & 20 & $1/10$ & none\\
+$(0,0,1)$ & 4 & $1/10$ & none\\
+$(0,0,0)$ & 1 & $3/10$ & none\\
+\bottomrule
+\end{tabular}
+\caption{The six orbits of cubic forms and the bounds proved on $T_f$.}
+\end{table}
+
+\emph{Certificates.} On $T_f$, $N=5\sum_t|g_t|^2$, and $p(g)=P-\lambda N^4$ is a polynomial of bidegree $(4,4)$ with coefficients in $\Q(\omega)$. For each orbit representative, a certificate supplies blocks $(m_b,V_b,S_b)$ with entries in $\Q(\omega)$, where $m_b$ is a vector of monomials. Put $s(g)=\sum_bm_b(g)^*V_bS_bV_b^*m_b(g)$ and let $G$ be the ten maps $g(t)\mapsto g(t+a)$ and $g(t)\mapsto\overline{g(a-t)}$. The verifier checks
+\[
+10\,p(g)=\sum_{\tau\in G}s(\tau g)
+\]
+coefficient by coefficient in exact arithmetic. It also checks that every $S_b$ is positive definite, by an exact $LDL^*$ factorization with signs decided in $\Q(\sqrt5)$. So $p\ge0$. No floating-point bound and no local theorem is needed. In the tight classes the Gram matrices are confined exactly to the orthogonal complement of the minimizers' monomial vectors. Entries are rounded to $\Q(\omega)$ by matching both complex embeddings $\omega\mapsto\omega$ and $\omega\mapsto\omega^2$.
+
+\section{A barrier for degree-12 certificates}\label{sec:barrier}
+
+Write $z\in\C^{25}$ for an unnormalized vector, $N=|z|^2$, and let $P(z)$ be given by~\eqref{eq:P} without normalization, so that $P(z)/N^4$ is the purity.
+
+\begin{theorem}[computer-verified]\label{thm:barrier}
+Let
+\[
+c_0=\frac{1816377016254179215}{23611832414347673167}=0.0769265588\ldots
+\]
+For $c>c_0$ there is no identity $PN^2-cN^6=\sum_iq_i^2$ with real polynomials $q_i$ in $\operatorname{Re}z,\operatorname{Im}z$.
+\end{theorem}
+
+So a degree-12 certificate of this form cannot prove more than $c_0=1/13+3.5\times10^{-6}$.
+
+\begin{proof}[Outline]
+The $q_i$ must be homogeneous of degree 6. Split them by bidegree $(l,6-l)$ in $(z,\bar z)$. A linear functional $\mathcal L$ supported on bidegree $(6,6)$ satisfies $\mathcal L(q_i^2)=\sum_l\mathcal L(g_{i,l}\overline{g_{i,l}})$. If its moment matrices $M_l$ are positive semidefinite and $\mathcal L(N^6)>0$, any such identity forces $c\le\mathcal L(PN^2)/\mathcal L(N^6)$. The certificate defines $\mathcal L$ by 5,234 integers, one per $AGL(2,5)$-and-swap orbit of balanced monomial pairs. The verifier checks the following:
+\begin{itemize}[nosep]
+\item invariance on all 113,545,425 balanced pairs;
+\item the ratio equals $c_0$ exactly, in integer arithmetic;
+\item positive definiteness of all 23 distinct diagonal blocks, of sizes 159 to 5,525, by the rigorous Cholesky test~\cite{Hig02,Rum06}.\qedhere
+\end{itemize}
+\end{proof}
+
+Issue \#110 of \emph{open\_quantum\_problems}~\cite{OQP110} certifies a barrier at $2/(p^2+1)$ for degree 8. For $p=5$ this is $1/13$. Theorem~\ref{thm:barrier} extends that barrier to degree 12. Numerically, the degree-12 relaxation converges to $1/13$, and a partial degree-14 run also stays at $1/13$. The same code reaches $0.43748$ for two qubits (exact $7/16$) and $0.20440$ for two qutrits (exact $17/81$) at degree 14. So the global problem for ququints is out of reach of low-degree relaxations. This is consistent with Proposition~\ref{prop:sic}: no relaxation can pass $1/13$ unless it implicitly rules out the SIC.
+
+\section{Symmetries of a Weyl-covariant SIC}\label{sec:sic}
+
+\begin{theorem}[computer-assisted]\label{thm:sic}
+Let $\psi$ be a fiducial of a SIC covariant under the two-ququint Weyl group. If a Clifford unitary $C$ satisfies $C\psi\propto\psi$, then $C$ is a scalar.
+\end{theorem}
+
+So a fiducial, if one exists, has trivial unitary Clifford stabilizer and a Clifford orbit of the largest possible size.
+
+\begin{lemma}[reduction]\label{lem:red}
+If a nonscalar Clifford unitary fixes the ray of $\psi$, then so does one of the form $C=W_aU_S$, where $U_S$ is a metaplectic unitary for some $S\in Sp(4,5)$ of prime order $r\in\{2,3,5,13\}$. Up to Clifford conjugation, $S$ may be taken from a fixed list of class representatives. If $r\ne5$ then $a=0$. If $r=5$, then $a$ runs over representatives of $\F_5^4/\im(S-I)$ modulo the centralizer of $S$.
+\end{lemma}
+
+\begin{proof}
+The projective Clifford group is finite, so a suitable power of the given unitary has prime projective order $r$. It is not a Weyl operator, because $W_a\psi\propto\psi$ would give $|c_\psi(a)|=1\ne1/\sqrt{26}$. So $S\ne I$, $S^r=I$, and $r$ divides $|Sp(4,5)|=2^7\cdot3^2\cdot5^4\cdot13$. Since $C^r\propto I$, $(I+S+\dots+S^{r-1})a=0$. If $r\ne5$, then $\F_5^4=\ker(S-I)\oplus\im(S-I)$, and the sum acts as multiplication by $r\ne0$ on $\ker(S-I)$. So $a\in\im(S-I)$, and conjugation by a Weyl operator removes it. Conjugating by Clifford unitaries maps fiducials to fiducials.
+\end{proof}
+
+\begin{lemma}[involutions]\label{lem:inv}
+If $r=2$, no fiducial is fixed.
+\end{lemma}
+
+\begin{proof}
+An involution $S$ acts as $-1$ on a symplectic subspace $Q$ of dimension 2 or 4 and as $+1$ on $Q^\perp$. Its metaplectic unitary is the parity operator $U=5^{-\dim Q/2}\sum_{u\in Q}W_u$, and $UW_wU^\dagger=W_{Sw}$. Let $U\psi=\pm\psi$. For $w\in Q$, $c(w)=c(Sw)=c(-w)=\overline{c(w)}$, so $c(w)=\pm1/\sqrt{26}$ for $w\in Q\setminus0$. Let $\Pi=(I\mp U)/2$ be the projector onto the other eigenspace, so $\Pi\psi=0$. Since $\Pi$ lies in the span of $\{W_u:u\in Q\}$ and $|\psi\rangle\langle\psi|=\frac1{25}\sum_wc(w)W_w^\dagger$,
+\[
+0=\tr(\Pi|\psi\rangle\langle\psi|)=\frac1{25}\Bigl(\tr\Pi+\frac1{\sqrt{26}}\sum_{u\in Q\setminus0}\pm\tr(\Pi W_u^\dagger)\Bigr).
+\]
+Each $\tr(\Pi W_u^\dagger)$ lies in $\Q(\omega)$, and $\tr\Pi\in\{10,12,13,15\}$ is nonzero. So $\sqrt{26}\in\Q(\omega)$. But the only quadratic subfield of $\Q(\omega)$ is $\Q(\sqrt5)$, and $26\cdot5=130$ is not a square.
+\end{proof}
+
+\paragraph{Tests for the other orders.} By Lemma~\ref{lem:red}, $\psi$ lies in an eigenspace $E$ of some listed $C$. A fiducial has $\sum_xp_x^2=1/13$ in every stabilizer basis, reduced purity $5/13$ on every symplectic plane, and $|c(w)|=1/\sqrt{26}$ for all $w\ne0$. So $E$ contains no fiducial if any of the following holds:
+\begin{description}[nosep,font=\normalfont\bfseries]
+\item[T1] $E$ lies in the span of at most 12 states of some stabilizer basis (then $\sum p^2\ge1/12$);
+\item[T2] on some symplectic plane, every state of $E$ has reduced rank at most 2 (then the reduced purity is at least $1/2$);
+\item[T3] for some $w$, the compression of $W_w$ to $E$ has numerical radius below $1/\sqrt{26}$;
+\item[SOS] a sum-of-squares certificate proves $P\ge\lambda>1/13$ on $E$.
+\end{description}
+
+\paragraph{Classification.} The verifier enumerates all $9{,}360{,}000$ elements of $Sp(4,5)$ and its 60 conjugacy classes, 13 of which have prime order. It builds every relevant $C$ and tests each eigenspace. Of the 170 eigenspaces, Lemma~\ref{lem:inv} excludes 4, T1 excludes 26, T2 excludes 23, T3 excludes 108, and certificates exclude 9. The tightest T3 case has radius $0.1929$, against $1/\sqrt{26}=0.1961$.
+
+The nine certified eigenspaces belong to the two regular unipotent classes of order 5 and to the class of multiplication by an element of order 3 in $\F_{25}$. Each has a monomial basis. Each certificate is an identity
+\[
+P-\lambda N^4=\frac1{|\mathcal T|}\sum_{g\in\mathcal T}\sum_b\sigma_b\circ g+r,\qquad\sigma_b=(W_b^*m_b)^*Q_b(W_b^*m_b),
+\]
+on the subspace. Here $\mathcal T$ is a set of monomial Clifford symmetries of the subspace and each $Q_b$ is positive definite. The residual $r$ is absorbed using $|\alpha^A\bar\alpha^B|\le\prod_j(e_j/8s_j)^{e_j/2}N^4$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Class & Eigenspaces & Dimension & Bound proved\\
+\midrule
+Regular unipotent (two classes) & 6 & 5 or 6 & $P\ge2/25$\\
+Order 3, multiplication in $\F_{25}$ & 1 & 9 & $P\ge0.076949$\\
+Order 3, multiplication in $\F_{25}$ & 2 (complex conjugates) & 8 & $P\ge0.077605$\\
+\bottomrule
+\end{tabular}
+\caption{SOS certificates used in the classification. The two 8-dimensional eigenspaces are complex conjugates, so one certificate covers both. All bounds exceed $1/13=0.076923$.}
+\end{table}
+
+\paragraph{Not covered.} Fiducials whose only symmetries are antiunitary are not covered. Up to Clifford equivalence these are the real fiducials. Fiducials with no symmetry at all, which are the core of the problem, are not covered either.
+
+\section{Numerical evidence}\label{sec:search}
+
+A random-start local minimization of $P$ over all of $\C^{25}$, with an analytic gradient, was run 10,000 times. The smallest value found was $49/625$, reached 763 times. No run ended below $49/625$, or anywhere in $(1/13,49/625)$. A fiducial would have the value $1/13$. On the subspaces of Section~\ref{sec:twist}, 300 random local searches per tight class all ended at listed minimizers.
+
+\section{Discussion and open problems}
+
+The results show that the conjectured minimizers are rigid in several senses. They are isolated in a large discrete family (Theorem~\ref{thm:gap}), locally optimal with an explicit radius (Theorem~\ref{thm:local}), and optimal on continuous families through them (Theorems~\ref{thm:s3} and~\ref{thm:twist}). The global problem is equivalent to the nonexistence of a Weyl-covariant SIC in dimension 25. Theorems~\ref{thm:barrier} and~\ref{thm:sic} indicate where the difficulty lies.
+
+\begin{enumerate}[nosep]
+\item Exclude real (antiunitary-symmetric) fiducials. Numerically, the minimum of $P$ over real states is also $49/625$.
+\item Exclude fiducials without symmetry. This needs an idea beyond symmetry reduction and low-degree sums of squares.
+\item Decide whether the second-lowest value on the fifth-root phase family is $581/6912$.
+\item Prove that the equality sets listed in Section~\ref{sec:twist} are complete.
+\end{enumerate}
+
+\section{Verification and reproducibility}\label{sec:repro}
+
+Table~\ref{tab:repro} lists the checks. Each folder of the repository~\cite{repo} contains a note, a verifier, controls that feed corrupted inputs to the verifier, saved output, and the research code used to produce the certificates. Verification does not depend on the research code. The file \texttt{SHA256SUMS} lists checksums for all files.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Folder & Commands\\
+\midrule
+Gap $2/25$, radius $1/48$ & repository root & \texttt{sh run.sh}; \texttt{sh cross.sh}; \texttt{sh review.sh}\\
+Gap $21/250$, radius $1/21$ & \texttt{tighter-gap/} & \texttt{sh run84.sh}; \texttt{sh cross84.sh}\\
+7-dimensional subspace & \texttt{s3-family/} & \texttt{python3 verify\_s3.py}\\
+ & & \quad\texttt{certificate\_s3\_far.npz}\\
+Cubic-twisted subspaces & \texttt{cubic-twist-family/} & \texttt{python3 verify\_twist.py}\\
+Degree-12 barrier & \texttt{sos-barrier/} & \texttt{python3 verify\_barrier.py}\\
+ & & \quad\texttt{certificate\_degree12.npz 6}\\
+SIC symmetry & \texttt{sic-symmetry/} & \texttt{python3 verify\_sos.py certificates/*.npz}\\
+ & & \texttt{python3 verify\_symmetry.py}\\
+\bottomrule
+\end{tabular}
+\caption{Verification commands.}\label{tab:repro}
+\end{table}
+
+The kinds of evidence differ.
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:twist} and the exact steps of Theorems~\ref{thm:gap} and~\ref{thm:barrier} use exact integer or algebraic arithmetic.
+\item Positivity in Theorems~\ref{thm:s3} and~\ref{thm:barrier} and in the SOS part of Theorem~\ref{thm:sic} uses rigorous floating-point Cholesky bounds. These rely on IEEE double arithmetic.
+\item Tests T1--T3 in Theorem~\ref{thm:sic} use floating point with margins many orders of magnitude above rounding error, but without formal error bounds.
+\item The reductions in Section~\ref{sec:gap} and Lemma~\ref{lem:red} are hand arguments that have not been independently reviewed.
+\end{itemize}
+
+\section*{Use of AI and status}
+
+This work was carried out by FatManLean with substantial use of AI systems. OpenAI Codex was used to develop the argument for the original gap and its verification code. Anthropic's Claude produced the independent reimplementation of the finite scan, the tighter gap and radius, all sum-of-squares certificates and their verifiers, the symmetry classification, and the text of this paper. No human peer review, formal (for example Lean) verification, claim of priority, or acceptance by any problem board is claimed. Reports of errors are welcome through the repository.
+
+{\raggedright\begin{thebibliography}{99}
+\bibitem{KRMM26} M.~Knipfer, A.~Roman, K.~Matcheva and K.~T.~Matchev, \emph{Analytical landscape of maximal magic for two-qutrit states and beyond}, arXiv:2607.07197 (2026).
+
+\bibitem{LOH22} L.~Leone, S.~F.~E.~Oliviero and A.~Hamma, \emph{Stabilizer R\'enyi entropy}, Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022).
+
+\bibitem{RBSC04} J.~M.~Renes, R.~Blume-Kohout, A.~J.~Scott and C.~M.~Caves, \emph{Symmetric informationally complete quantum measurements}, J.\ Math.\ Phys.\ \textbf{45}, 2171 (2004).
+
+\bibitem{LTS} Left to Solve, \emph{Two-ququint maximal stabilizer entropy}, \url{https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy}.
+
+\bibitem{LTSdesk} Left to Solve research desk, notes on the two-ququint problem (including note 2497233 by rough93 and note 2426907 on trace-cubic stability), \url{https://lefttosolve.com/api/desk/board?problem=two-ququint-maximal-stabilizer-entropy}.
+
+\bibitem{OQP110} \emph{open\_quantum\_problems}, Issue \#110, \url{https://github.com/jpbruneton/open_quantum_problems/issues/110}.
+
+\bibitem{Hig02} N.~J.~Higham, \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed., SIAM (2002), Theorem 10.3.
+
+\bibitem{Rum06} S.~M.~Rump, \emph{Verification of positive definiteness}, BIT Numer.\ Math.\ \textbf{46}, 433--452 (2006).
+
+\bibitem{repo} FatManLean, \emph{Two-Ququint-Purity-Research}, \url{https://github.com/FatManLean/Two-Ququint-Purity-Research}.
+\end{thebibliography}}
+
+\end{document}
