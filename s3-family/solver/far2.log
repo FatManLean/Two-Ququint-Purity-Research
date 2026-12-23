@@ -1,0 +1,15 @@
+rnd 0 tau 1.25e+04 value 0.0945466906 lower -0.0319165804 best -0.0319165804 (target 0.0784) dec 4e-11/7 locmin 8.6e-04 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 24s
+rnd 1 tau 3.75e+04 value 0.0869138890 lower 0.0447594653 best 0.0447594653 (target 0.0784) dec 1e-12/6 locmin 8.4e-04 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 46s
+rnd 2 tau 1.13e+05 value 0.0827235493 lower 0.0686720747 best 0.0686720747 (target 0.0784) dec 5e-12/16 locmin 6.9e-04 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 87s
+rnd 3 tau 3.38e+05 value 0.0804402170 lower 0.0757563921 best 0.0757563921 (target 0.0784) dec 3e-12/19 locmin 4.7e-04 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 142s
+rnd 4 tau 1.01e+06 value 0.0792655943 lower 0.0777043193 best 0.0777043193 (target 0.0784) dec 1e-09/14 locmin 2.5e-04 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 179s
+rnd 5 tau 3.04e+06 value 0.0787359302 lower 0.0782155052 best 0.0782155052 (target 0.0784) dec 2e-16/11 locmin 1.1e-04 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 206s
+rnd 6 tau 9.12e+06 value 0.0785232276 lower 0.0783497526 best 0.0783497526 (target 0.0784) dec 8e-10/14 locmin 4.4e-05 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 243s
+rnd 7 tau 2.74e+07 value 0.0784432041 lower 0.0783853791 best 0.0783853791 (target 0.0784) dec 3e-09/9 locmin 1.6e-05 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 272s
+rnd 8 tau 8.21e+07 value 0.0784147122 lower 0.0783954372 best 0.0783954372 (target 0.0784) dec 1e-08/10 locmin 5.6e-06 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 302s
+rnd 9 tau 2.46e+08 value 0.0784049427 lower 0.0783985177 best 0.0783985177 (target 0.0784) dec 2e-14/6 locmin 1.9e-06 added 0 dims [0, 0, 0, 0, 0, 0, 0, 0] 319s
+rnd 10 tau 7.39e+08 value 0.0784016520 lower 0.0783995104 best 0.0783995104 (target 0.0784) dec 7e-13/7 locmin -1.1e-05 added 4 dims [0, 1, 0, 1, 0, 1, 0, 1] 337s
+rnd 11 tau 3.69e+08 value 0.0784033948 lower 0.0783991006 best 0.0783995104 (target 0.0784) dec 7e-09/17 locmin 5.6e-08 added 0 dims [0, 1, 0, 1, 0, 1, 0, 1] 379s
+rnd 12 tau 1.11e+09 value 0.0784026141 lower 0.0784011827 best 0.0784011827 (target 0.0784) dec 2e-12/10 locmin -2.0e-06 added 4 dims [0, 2, 0, 2, 0, 2, 0, 2] 404s
+rnd 13 tau 5.54e+08 value 0.0784031197 lower 0.0784002497 best 0.0784011827 (target 0.0784) dec 1e-12/20 locmin 2.7e-08 added 0 dims [0, 2, 0, 2, 0, 2, 0, 2] 451s
+DONE: relaxation value exceeds 49/625

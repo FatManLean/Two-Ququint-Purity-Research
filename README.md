@@ -10,7 +10,9 @@ The computer-assisted argument gives two possible outcomes. The cubic states spe
 
 **Update, 23 December 2026.** For the conjecture itself, a degree-12 sum-of-squares certificate of the form P N^2 - c N^6 cannot prove more than 0.0769266, barely above the known bound 1/13. This is checked by a computer-verified obstruction. See [the barrier note](sos-barrier/Barrier.md).
 
-[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
+**Update, 23 December 2026.** On the 7-dimensional family of states invariant under $x\mapsto\zeta x$ and $x\mapsto x^5$ (on $\mathbb F_{25}$), which contains the cubic minimizers, the conjecture is proved: $P\ge49/625$, with equality exactly on 120 Clifford images of cubic states. The proof combines a degree-8 certificate with the local theorem above. See [the family note](s3-family/Family.md).
+
+[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
 
 ## Relation to earlier work
 

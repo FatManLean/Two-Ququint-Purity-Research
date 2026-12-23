@@ -1,0 +1,7 @@
+unchanged certificate                              -> accepted (expected accepted)
+Gram block with a negative eigenvalue              -> rejected (expected rejected)
+cut multiplier made negative definite              -> rejected (expected rejected)
+claimed level raised to 0.0785                     -> rejected (expected rejected)
+cap threshold below cos^2(1/21)                    -> rejected (expected rejected)
+one centre moved off the Clifford image            -> rejected (expected rejected)
+one Gram block zeroed                              -> rejected (expected rejected)

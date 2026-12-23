@@ -1,0 +1,19 @@
+t 4 m 7 classes 1183 blocks [158, 157, 157, 156, 156, 118, 118, 118] n.h 1.0 P(h) 0.12654320987654322 0s
+  tau 1.25e+04  value 0.094546690616  dec 3.6e-11  its 7  23s
+  tau 5.00e+04  value 0.085566515509  dec 8.7e-07  its 10  56s
+  tau 2.00e+05  value 0.081348938549  dec 2.3e-11  its 22  113s
+  tau 8.01e+05  value 0.079449914697  dec 5.3e-07  its 41  235s
+  tau 3.20e+06  value 0.078720694669  dec 1.1e-10  its 19  291s
+  tau 1.28e+07  value 0.078489486721  dec 1.9e-09  its 16  336s
+  tau 5.12e+07  value 0.078423407590  dec 5.8e-07  its 22  395s
+  tau 2.05e+08  value 0.078405933136  dec 1.9e-12  its 7  417s
+  tau 8.20e+08  value 0.078401488715  dec 1.3e-11  its 10  446s
+  tau 3.28e+09  value 0.078400372524  dec 1.6e-09  its 4  458s
+  tau 1.31e+10  value 0.078400093153  dec 1.4e-07  its 3  468s
+  tau 5.25e+10  value 0.078400023290  dec 3.5e-07  its 2  475s
+  tau 2.10e+11  value 0.078400005822  dec 6.2e-08  its 2  482s
+  tau 8.40e+11  value 0.078400001456  dec 6.6e-07  its 2  490s
+  tau 3.36e+12  value 0.078400000364  dec 3.1e-05  its 23  559s
+  tau 1.34e+13  value 0.078400000091  dec 1.4e-04  its 9  590s
+  tau 5.37e+13  value 0.078400000023  dec 1.7e-03  its 16  638s
+S3 degree 8 bound 0.0784000000  49/625 = 0.0784000000  1/13 = 0.0769230769

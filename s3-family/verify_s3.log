@@ -1,0 +1,19 @@
+subspace dimension 7 orbit sizes [np.int64(1), np.int64(6), np.int64(6), np.int64(3), np.int64(3), np.int64(3), np.int64(3)] 0s
+classes 1183 symmetry group order on orbits 4 0s
+rows built 1s
+  random state: Weyl purity 0.148654110936802  row 0.148654110936802  N^4 row 1.000000000000000
+  random state: Weyl purity 0.115858941682968  row 0.115858941682968  N^4 row 1.000000000000000
+  random state: Weyl purity 0.114888909491974  row 0.114888909491974  N^4 row 0.999999999999999
+main blocks 15 1s
+  cut 0 (representative 0, 3 directions) done 4s
+  cut 1 (representative 1, 3 directions) done 6s
+  cut 2 (representative 2, 3 directions) done 9s
+  cut 3 (representative 3, 3 directions) done 12s
+all 15 Gram blocks positive definite: True
+all 4 cut multipliers positive definite: True
+lam_t = 78401/1000000;  residual term <= 2.215e-09;  bound on the far region: P >= 0.078400997785   (49/625 = 0.0784)
+  centre 0 = identity(cubic): in V True, distance to certificate vector 3.27e-16, sqrt(c_r) - eps - cos(1/21) = 2.933e-06
+  centre 1 = J(cubic): in V True, distance to certificate vector 5.97e-16, sqrt(c_r) - eps - cos(1/21) = 2.933e-06
+  centre 2 = NJ(cubic): in V True, distance to certificate vector 8.06e-16, sqrt(c_r) - eps - cos(1/21) = 2.933e-06
+  centre 3 = NNJ(cubic): in V True, distance to certificate vector 9.20e-16, sqrt(c_r) - eps - cos(1/21) = 2.933e-06
+CERTIFICATE VALID: P > 49/625 on the far region 12s
