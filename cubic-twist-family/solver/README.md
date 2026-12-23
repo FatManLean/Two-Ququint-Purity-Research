@@ -1,13 +1,22 @@
-Research code as run, in order. Verification does not depend on it.
+Research code as run. Verification does not depend on it.
 
-1. `python3 v2sdp.py 1,0,1,1 4`: degree-8 relaxation on the family, reduced by symmetry; converges to 49/625 (`v2sdp_1011_4.log`). Writes `v2sol_1011_4.npz`.
-2. `python3 v2rank.py`: in all 75 blocks, the optimal moment block has the same rank as the span of the 75 minimizers (`v2rank.log`).
-3. `python3 exact_v2.py`: exact class sums of P - (49/625) N^4 and exact bases of the orthogonal complements of the minimizers' spans (`exact_v2.log`).
-4. `python3 dual_face.py`: analytic centre of the dual on that face (`dual_face.log`).
-5. `python3 round2_v2.py`: rounding matched in both complex embeddings of Q(w), then an exact minimum-norm correction (`round2_v2.log`).
-6. `python3 pdcheck.py`: exact LDL* positivity check (`pdcheck.log`).
-7. `python3 export_v2.py`: writes `certificate_twist.json.gz`.
+For each class representative `f` (written `a,b,c,d` for the coefficients of s^3, s^2 t, s t^2, t^3):
 
-`search_twist.py` runs 500 random local searches on the family (`search_twist.log`).
+1. `python3 v2sdp.py a,b,c,d 4`: degree-8 relaxation on the family, reduced by symmetry (`v2sdp_<f>.log`). Writes `v2sol_<f>_4.npz`.
+2. `python3 v2rank.py a,b,c,d`: for the three tight classes, every optimal moment block has the same rank as the span of the cubic-state minimizers (`v2rank_<f>.log`).
+3. `python3 twist_cert.py a,b,c,d [level]`: exact face, analytic centre of the dual, rounding matched in both complex embeddings of Q(w), exact minimum-norm correction, exact LDL* check, and export to `twist_<f>.json.gz` (`twist_cert_<f>.log`).
 
-`qw.py` holds the exact arithmetic in Q(w). `v2sdp.py` builds the symmetry-reduced relaxation and `v2fam.py` the determinant test. Intermediate state files (`*.npz`, `*.pkl`) are not included.
+The certificates were built with
+
+    python3 twist_cert.py 1,0,1,1
+    python3 twist_cert.py 1,0,2,0
+    python3 twist_cert.py 0,1,0,0
+    python3 twist_cert.py 1,0,0,0 1/10
+    python3 twist_cert.py 0,0,1,0 1/10
+    python3 twist_cert.py 0,0,0,0 3/10
+
+and a rerun in a clean directory reproduced all six byte for byte, in about 40 seconds each.
+
+`search_all.py` runs 300 random local searches per class (`search_all.log`). `endtoend.py` takes 24 random cubic polynomials, with all lower-order terms, across all six directions. It minimizes P over g, using the Weyl-operator definition directly, and never goes below 49/625 (`endtoend.log`).
+
+`qw.py` holds the exact arithmetic in Q(w). `v2sdp.py` builds the symmetry-reduced relaxation, and `v2fam.py` holds the determinant test. Intermediate state files (`*.npz`, `*.pkl`) are not included.

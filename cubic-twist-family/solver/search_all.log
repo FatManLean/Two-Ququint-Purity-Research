@@ -1,0 +1,6 @@
+cubic (1, 0, 1, 1): lowest of 300 local minima 0.0784000000; runs at 49/625: 300, distinct listed rays found 72 of 75, elsewhere 0
+cubic (1, 0, 2, 0): lowest of 300 local minima 0.0784000000; runs at 49/625: 300, distinct listed rays found 49 of 50, elsewhere 0
+cubic (0, 1, 0, 0): lowest of 300 local minima 0.0784000000; runs at 49/625: 300, distinct listed rays found 50 of 50, elsewhere 0
+cubic (1, 0, 0, 0): lowest of 300 local minima 0.1200000000; no cubic-state minimizers in this family
+cubic (0, 0, 1, 0): lowest of 300 local minima 0.1040000000; no cubic-state minimizers in this family
+cubic (0, 0, 0, 0): lowest of 300 local minima 0.3333333333; no cubic-state minimizers in this family

@@ -1,32 +1,33 @@
-0. unchanged certificate                                       ACCEPTED  (expected accept)
-      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (10.1s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 0 mismatches
-1. one Gram entry changed by 1e-30 (stays Hermitian)           REJECTED  (expected reject)
-      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (11.1s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 35 mismatches
-      REJECTED: identity fails on 35 monomials
-2. one block removed                                           REJECTED  (expected reject)
-      [6] exact LDL*: 54 of 54 Gram matrices S_b are positive definite (12.4s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 50 mismatches
-      REJECTED: identity fails on 50 monomials
-3. lambda raised by 1e-9                                       REJECTED  (expected reject)
-      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (10.4s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 70 mismatches
-      REJECTED: lambda is not 49/625; identity fails on 70 monomials
-4. certificate used for another cubic (0,1,0,1)                REJECTED  (expected reject)
-      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (12.7s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 70 mismatches
-      REJECTED: identity fails on 70 monomials
-5. one Gram matrix negated                                     REJECTED  (expected reject)
-      [6] exact LDL*: 54 of 55 Gram matrices S_b are positive definite (11.8s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 100 mismatches
-      REJECTED: a Gram matrix is not positive definite; identity fails on 100 monomials
-6. exact identity kept, one Gram matrix made indefinite        REJECTED  (expected reject)
-      [6] exact LDL*: 54 of 55 Gram matrices S_b are positive definite (6.5s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 0 mismatches
-      REJECTED: a Gram matrix is not positive definite
-7. one block's V replaced by its complex conjugate             REJECTED  (expected reject)
-      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (10.4s)
-      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 25 mismatches
-      REJECTED: identity fails on 25 monomials
+0. six unchanged certificates                                      ACCEPTED  (expected accept)
+1. one Gram entry changed by 1e-30 (stays Hermitian)               REJECTED  (expected reject)
+      [2] twist_1011.json.gz   cubic [1, 0, 1, 1]  level 49/625   blocks 55  positive definite 55  identity mismatches 35  rays with P = level: 75 (cubic parts (1,0,1,1) x25, (1,0,1,4) x25, (1,0,1,0) x25)  FAILED: identity fails on 35 monomials  (45s)
+      orbit of (1, 0, 1),  40 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+2. one block removed                                               REJECTED  (expected reject)
+      [2] twist_1020.json.gz   cubic [1, 0, 2, 0]  level 49/625   blocks 74  positive definite 74  identity mismatches 185  rays with P = level: 50 (cubic parts (1,0,2,1) x25, (1,0,2,4) x25)  FAILED: identity fails on 185 monomials  (62s)
+      orbit of (1, 0, 2),  40 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+3. level raised by 1e-9                                            REJECTED  (expected reject)
+      [2] twist_0100.json.gz   cubic [0, 1, 0, 0]  level 78400001/1000000000  blocks 75  positive definite 75  identity mismatches 70  rays with P = level: 0   FAILED: identity fails on 70 monomials  (31s)
+      orbit of (0, 1, 0),  20 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+4. certificate relabelled with the cubic (1,0,3,0)                 REJECTED  (expected reject)
+      [2] twist_1020.json.gz   cubic [1, 0, 3, 0]  level 49/625   blocks 75  positive definite 75  identity mismatches 40  rays with P = level: 50 (cubic parts (1,0,3,2) x25, (1,0,3,3) x25)  FAILED: identity fails on 40 monomials  (64s)
+      orbit of (1, 0, 2),  40 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+5. one Gram matrix negated                                         REJECTED  (expected reject)
+      [2] twist_0010.json.gz   cubic [0, 0, 1, 0]  level 1/10     blocks 75  positive definite 74  identity mismatches 80  rays with P = level: 0   FAILED: a Gram matrix is not positive definite; identity fails on 80 monomials  (12s)
+      orbit of (0, 0, 1),   4 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+6. identity kept, one Gram matrix made indefinite                  REJECTED  (expected reject)
+      [2] twist_1011.json.gz   cubic [1, 0, 1, 1]  level 49/625   blocks 55  positive definite 54  identity mismatches 0  rays with P = level: 75 (cubic parts (1,0,1,1) x25, (1,0,1,4) x25, (1,0,1,0) x25)  FAILED: a Gram matrix is not positive definite  (34s)
+      orbit of (1, 0, 1),  40 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+7. one block's V replaced by its complex conjugate                 REJECTED  (expected reject)
+      [2] twist_1011.json.gz   cubic [1, 0, 1, 1]  level 49/625   blocks 55  positive definite 55  identity mismatches 25  rays with P = level: 75 (cubic parts (1,0,1,1) x25, (1,0,1,4) x25, (1,0,1,0) x25)  FAILED: identity fails on 25 monomials  (43s)
+      orbit of (1, 0, 1),  40 forms: NOT CERTIFIED
+      REJECTED: some certificate failed some orbit not covered
+8. the certificate for the orbit of (1,0,0) removed                REJECTED  (expected reject)
+      orbit of (1, 0, 0),  20 forms: NOT CERTIFIED
+      REJECTED:  some orbit not covered
 all controls behaved as expected

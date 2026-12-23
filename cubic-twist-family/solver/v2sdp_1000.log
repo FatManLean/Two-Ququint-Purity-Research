@@ -1,0 +1,15 @@
+cubic (1, 0, 0, 0) degree 8 real variables 27 blocks 75 max block 15
+  check: purity 0.156652095667  row 0.156652095667  N row 1.000000000000
+  check: purity 0.151432747104  row 0.151432747104  N row 1.000000000000
+  tau 6.10e+03 value 0.123538211839 lower -0.030610379828 dec 4.4e-17 0.1s
+  tau 3.05e+04 value 0.120559679520 lower 0.089729961186 dec 6.6e-18 0.1s
+  tau 1.52e+05 value 0.120106317024 lower 0.113940373358 dec 1.4e-14 0.2s
+  tau 7.62e+05 value 0.120021044763 lower 0.118787856030 dec 2.1e-13 0.2s
+  tau 3.81e+06 value 0.120004200260 lower 0.119757562513 dec 3.3e-13 0.3s
+  tau 1.91e+07 value 0.120000839705 lower 0.119951512155 dec 3.7e-13 0.4s
+  tau 9.53e+07 value 0.120000167927 lower 0.119990302417 dec 3.7e-13 0.4s
+  tau 4.76e+08 value 0.120000033585 lower 0.119998060483 dec 3.7e-13 0.5s
+  tau 2.38e+09 value 0.120000006717 lower 0.119999612097 dec 3.7e-13 0.6s
+  tau 1.19e+10 value 0.120000001343 lower 0.119999922419 dec 3.6e-13 0.6s
+  stopped at tau 5.96e+10: numerical limit reached; keeping the previous value
+BOUND 0.12000000134338869

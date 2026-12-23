@@ -1,0 +1,25 @@
+c coefficients [0 0 3 2 2 3 3 0 2 0]  direction (1, 0)  min P found 0.0784000001
+c coefficients [0 1 0 0 1 1 4 1 0 4]  direction (0, 1)  min P found 0.0784000000
+c coefficients [4 0 0 3 1 4 2 4 2 2]  direction (1, 1)  min P found 0.0784000003
+c coefficients [2 3 3 3 3 0 3 0 0 3]  direction (1, 2)  min P found 0.0784000002
+c coefficients [2 2 0 2 2 3 4 3 4 0]  direction (1, 3)  min P found 0.0784000000
+c coefficients [2 1 0 1 1 0 0 0 3 4]  direction (1, 4)  min P found 0.0784000002
+c coefficients [2 2 0 0 2 4 1 1 4 2]  direction (1, 0)  min P found 0.1200000001
+c coefficients [0 0 3 2 4 0 0 2 0 0]  direction (0, 1)  min P found 0.1200000001
+c coefficients [2 1 2 4 1 0 3 0 2 4]  direction (1, 1)  min P found 0.1200000000
+c coefficients [0 0 2 0 1 1 3 4 2 3]  direction (1, 2)  min P found 0.1200000000
+c coefficients [3 2 4 0 1 4 3 0 1 3]  direction (1, 3)  min P found 0.0784000001
+c coefficients [3 1 1 1 3 2 4 2 4 2]  direction (1, 4)  min P found 0.0784000001
+c coefficients [4 0 1 3 3 1 3 2 1 0]  direction (1, 0)  min P found 0.0784000001
+c coefficients [3 4 0 3 3 3 1 4 4 3]  direction (0, 1)  min P found 0.1200000000
+c coefficients [3 2 0 4 3 4 3 2 3 0]  direction (1, 1)  min P found 0.0784000001
+c coefficients [4 0 2 3 4 0 2 0 3 3]  direction (1, 2)  min P found 0.0784000004
+c coefficients [3 3 0 1 3 3 1 0 0 0]  direction (1, 3)  min P found 0.0784000000
+c coefficients [3 1 3 0 0 2 4 4 0 0]  direction (1, 4)  min P found 0.0784000001
+c coefficients [0 0 0 1 0 4 2 0 3 2]  direction (1, 0)  min P found 0.0784000002
+c coefficients [4 1 4 0 4 0 1 3 0 0]  direction (0, 1)  min P found 0.0784000001
+c coefficients [1 1 3 0 1 4 3 1 2 2]  direction (1, 1)  min P found 0.0784000001
+c coefficients [0 2 2 0 4 0 0 2 2 2]  direction (1, 2)  min P found 0.0784000002
+c coefficients [0 3 2 0 1 4 3 2 2 1]  direction (1, 3)  min P found 0.0784000004
+c coefficients [0 3 2 3 4 4 0 0 1 1]  direction (1, 4)  min P found 0.0784000000
+smallest value over all trials 0.0784000000   49/625 = 0.0784000000

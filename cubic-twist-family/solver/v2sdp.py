@@ -107,17 +107,26 @@ def barrier_solve(Fs,c,n,x0,tol=1e-10,log=print,mult=1e3):
             v-=2*np.log(np.diag(C)).sum()
         return v
     assert np.isfinite(bar(u))
-    Nd=sum(len(f) for f in F0)+1;tau=Nd/abs(c@x0);t0=time.time()
+    Nd=sum(len(f) for f in F0)+1;tau=Nd/abs(c@x0);t0=time.time();val=c@x0
     while True:
+        stop=False
         for it_ in range(100):
+          try:
             g=tau*cu.copy();H=np.zeros((m,m))
             for M,fb in zip(mats(u),Fb):
                 Ci=np.linalg.inv(np.linalg.cholesky(M));G=(Ci@fb@Ci.T).reshape(m,-1);k=len(M);g-=G[:,::k+1].sum(1);H+=G@G.T
             q=rho2-u@u;g+=2*u/q;H+=2*np.eye(m)/q+4*np.outer(u,u)/q**2
             dx=-np.linalg.solve(H,g);dec=-g@dx;f0=tau*cu@u+bar(u);st=1.
+            if not dec>=0: stop=True;break
             while st>1e-10 and not (np.isfinite(bar(u+st*dx)) and tau*cu@(u+st*dx)+bar(u+st*dx)<=f0-.1*st*dec): st*=.5
-            u=u+st*dx
+            u_new=u+st*dx
+            if not np.isfinite(bar(u_new)): stop=True;break
+            u=u_new
             if dec<1e-9:break
+          except np.linalg.LinAlgError:
+            stop=True;break
+        if stop:
+            log('  stopped at tau %.2e: numerical limit reached; keeping the previous value'%tau);break
         val=c@(x0+B@u)
         log('  tau %.2e value %.12f lower %.12f dec %.1e %.1fs'%(tau,val,val-(Nd-1)/tau,dec,time.time()-t0),flush=True)
         if Nd/tau<tol*abs(val):break

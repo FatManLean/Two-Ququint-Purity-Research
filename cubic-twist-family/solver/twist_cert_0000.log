@@ -1,0 +1,8 @@
+cubic (0, 0, 0, 0)  lambda 3/10  minimizer cubics d = []  blocks kept 75  face sizes [2, 3, 5, 6, 7, 9, 10, 15] (0s)
+dual centre: Newton iterations 57  decrement 2.6e-26 (5s)
+scale 2.000000  relative mismatch 2.7e-14  smallest Gram eigenvalue 1.3533 (5s)
+second embedding residual 1.8e-10 (6s)
+rounded: max residual coordinate 8.7e-10 (7s)
+rank 54  max correction 9.9e-12  exact identity holds: True (36s)
+exact LDL*: 75 of 75 Gram matrices positive definite (39s)
+wrote twist_0000.json.gz (39s)

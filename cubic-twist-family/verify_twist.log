@@ -1,12 +1,15 @@
 [1] Q(w) arithmetic self-tests passed
-[2] certificate: cubic [1, 0, 1, 1]  lambda 49/625  blocks 55
-[3] exact coefficients of P - (49/625) N^4 on the family: 110 monomials (0.1s)
-[4] float check: polynomial matches (1/25) sum_W |<z|W|z>|^4 - (49/625) N^4 at 3 random points
-    equality for d = 0: cubic part (1,0,1,1)
-    equality for d = 3: cubic part (1,0,1,4)
-    equality for d = 4: cubic part (1,0,1,0)
-[5] exact: P = 49/625 at 75 of the 125 unit vectors g(t) = w^{d t^3 + a t + b t^2}/5
-[6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (9.7s)
-[7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 0 mismatches
-[8] float check: identity holds at 3 random points
-VERIFIED: P(z) >= (49/625) N(z)^4 for every z(s,t) = w^{f(s,t)} g(t), f = [1, 0, 1, 1], g in C^5; equality at the 75 rays of [5].  (9.8s)
+[2] twist_0000.json.gz   cubic [0, 0, 0, 0]  level 3/10     blocks 75  positive definite 75  identity mismatches 0  rays with P = level: 0   OK  (7s)
+[2] twist_0010.json.gz   cubic [0, 0, 1, 0]  level 1/10     blocks 75  positive definite 75  identity mismatches 0  rays with P = level: 0   OK  (12s)
+[2] twist_0100.json.gz   cubic [0, 1, 0, 0]  level 49/625   blocks 75  positive definite 75  identity mismatches 0  rays with P = level: 50 (cubic parts (0,1,0,1) x25, (0,1,0,4) x25)  OK  (30s)
+[2] twist_1000.json.gz   cubic [1, 0, 0, 0]  level 1/10     blocks 75  positive definite 75  identity mismatches 0  rays with P = level: 0   OK  (37s)
+[2] twist_1011.json.gz   cubic [1, 0, 1, 1]  level 49/625   blocks 55  positive definite 55  identity mismatches 0  rays with P = level: 75 (cubic parts (1,0,1,1) x25, (1,0,1,4) x25, (1,0,1,0) x25)  OK  (48s)
+[2] twist_1020.json.gz   cubic [1, 0, 2, 0]  level 49/625   blocks 75  positive definite 75  identity mismatches 0  rays with P = level: 50 (cubic parts (1,0,2,1) x25, (1,0,2,4) x25)  OK  (67s)
+[3] the 125 forms (c0,c1,c2) fall into 6 orbits:
+      orbit of (0, 0, 0),   1 forms: certified, P >= 3/10
+      orbit of (0, 0, 1),   4 forms: certified, P >= 1/10
+      orbit of (0, 1, 0),  20 forms: certified, P >= 49/625
+      orbit of (1, 0, 0),  20 forms: certified, P >= 1/10
+      orbit of (1, 0, 1),  40 forms: certified, P >= 49/625
+      orbit of (1, 0, 2),  40 forms: certified, P >= 49/625
+VERIFIED: P >= 49/625 on every family w^{f(s,t)} g(t) with f a cubic form over F_5; all 6 certificates exact and positive definite, all 6 orbits covered.  (67s)

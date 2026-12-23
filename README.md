@@ -12,9 +12,9 @@ The computer-assisted argument gives two possible outcomes. The cubic states spe
 
 **Update, 23 December 2026.** On the 7-dimensional family of states invariant under $x\mapsto\zeta x$ and $x\mapsto x^5$ (on $\mathbb F_{25}$), which contains the cubic minimizers, the conjecture is proved: $P\ge49/625$, with equality exactly on 120 Clifford images of cubic states. The proof combines a degree-8 certificate with the local theorem above. See [the family note](s3-family/Family.md).
 
-**Update, 23 December 2026.** On the 5-dimensional subspace of states $z(s,t)=\omega^{s^3+st^2+t^3}g(t)$ with $g\in\mathbb C^5$, the conjecture is proved with an exact certificate over $\mathbb Q(\omega)$, with no floating point and no local theorem. The subspace contains conjectured minimizers of both kinds: some with an irreducible cubic part and some with a split one. See [the twisted family note](cubic-twist-family/Family.md).
+**Update, 23 December 2026.** Let $c$ be any polynomial of degree at most 3 on $\mathbb F_5^2$ and $L$ any line through 0. The conjecture holds on the 5-dimensional subspace of states $\omega^{c(x)}g(x)$ with $g$ constant on the cosets of $L$. Every cubic state lies in six of these subspaces. The proof reduces all cases to six exact certificates over $\mathbb Q(\omega)$, with no floating point and no local theorem. See [the twisted family note](cubic-twist-family/Family.md).
 
-[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [5-dimensional exact family](cubic-twist-family/Family.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
+[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [Cubic-twisted families](cubic-twist-family/Family.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
 
 ## Relation to earlier work
 

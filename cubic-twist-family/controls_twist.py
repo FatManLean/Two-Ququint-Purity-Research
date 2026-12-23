@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Negative controls for verify_twist.py.
 
-Runs the verifier on the unchanged certificate (must be accepted) and on seven
-corrupted copies (each must be rejected). Control 6 adds to one Gram matrix an
-exact direction that leaves the identity unchanged but makes the matrix
-indefinite, so only the positive-definiteness check can catch it.
+Runs the verifier on the six unchanged certificates (must be accepted) and on eight
+corrupted sets (each must be rejected). Each set has one change. Control 6 adds to one
+Gram matrix an exact direction that leaves the identity unchanged but makes the matrix
+indefinite, so only the positive-definiteness check can catch it. Control 8 removes one
+certificate, so only the coverage check can catch it.
 """
-import sys, os, json, gzip, copy, subprocess, tempfile, cmath
+import sys, os, glob, json, gzip, copy, subprocess, tempfile, cmath
 from fractions import Fraction as Fr
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CERT = os.path.join(HERE, 'certificate_twist.json.gz')
 VER = os.path.join(HERE, 'verify_twist.py')
-base = json.loads(gzip.open(CERT, 'rt').read())
+NAMES = sorted(os.path.basename(p) for p in glob.glob(os.path.join(HERE, 'certificates', 'twist_*.json.gz')))
+BASE = {n: json.loads(gzip.open(os.path.join(HERE, 'certificates', n), 'rt').read()) for n in NAMES}
 W = cmath.exp(2j * cmath.pi / 5)
 
 
@@ -110,68 +111,77 @@ def kernel_direction(block):
     return D
 
 
-def run(cert, label, expect_accept):
-    with tempfile.NamedTemporaryFile(suffix='.json.gz', delete=False) as fh:
-        path = fh.name
-    gzip.open(path, 'wt').write(json.dumps(cert))
-    out = subprocess.run([sys.executable, VER, path], capture_output=True, text=True, cwd=HERE)
-    os.unlink(path)
-    text = out.stdout + out.stderr
+def run(certs, label, expect_accept):
+    d = tempfile.mkdtemp()
+    paths = []
+    for n, c in certs.items():
+        p = os.path.join(d, n)
+        gzip.open(p, 'wt').write(json.dumps(c))
+        paths.append(p)
+    out = subprocess.run([sys.executable, VER] + paths, capture_output=True, text=True, cwd=HERE)
+    for p in paths:
+        os.unlink(p)
+    os.rmdir(d)
     accepted = out.returncode == 0 and 'VERIFIED' in out.stdout
-    lines = [l for l in text.splitlines() if l.startswith(('[6]', '[7]', 'REJECTED', 'Traceback'))]
     good = accepted == expect_accept
-    print('%-62s %-9s (expected %s)%s' % (label, 'ACCEPTED' if accepted else 'REJECTED',
+    print('%-66s %-9s (expected %s)%s' % (label, 'ACCEPTED' if accepted else 'REJECTED',
                                          'accept' if expect_accept else 'reject', '' if good else '   <-- WRONG'))
-    for l in lines:
-        print('      ' + l)
+    for l in (out.stdout + out.stderr).splitlines():
+        if 'FAILED' in l or 'NOT CERTIFIED' in l or l.startswith(('REJECTED', 'Traceback')):
+            print('      ' + l.strip())
     return good
 
 
-results = []
-results.append(run(base, '0. unchanged certificate', True))
+def variant(name, change):
+    certs = copy.deepcopy(BASE)
+    change(certs[name])
+    return certs
 
-c = copy.deepcopy(base)
-S = c['blocks'][0]['S']
-S[0][1] = dump(addv(parse(S[0][1]), [Fr(1, 10 ** 30), 0, 0, 0]))
-S[1][0] = dump(addv(parse(S[1][0]), [Fr(1, 10 ** 30), 0, 0, 0]))
-results.append(run(c, '1. one Gram entry changed by 1e-30 (stays Hermitian)', False))
 
-c = copy.deepcopy(base)
-del c['blocks'][len(c['blocks']) // 2]
-results.append(run(c, '2. one block removed', False))
+results = [run(BASE, '0. six unchanged certificates', True)]
 
-c = copy.deepcopy(base)
-c['lam'] = str(Fr(49, 625) + Fr(1, 10 ** 9))
-results.append(run(c, '3. lambda raised by 1e-9', False))
 
-c = copy.deepcopy(base)
-c['cubic'] = [0, 1, 0, 1]
-results.append(run(c, '4. certificate used for another cubic (0,1,0,1)', False))
+def c1(c):
+    S = c['blocks'][0]['S']
+    S[0][1] = dump(addv(parse(S[0][1]), [Fr(1, 10 ** 30), 0, 0, 0]))
+    S[1][0] = dump(addv(parse(S[1][0]), [Fr(1, 10 ** 30), 0, 0, 0]))
+results.append(run(variant('twist_1011.json.gz', c1), '1. one Gram entry changed by 1e-30 (stays Hermitian)', False))
+results.append(run(variant('twist_1020.json.gz', lambda c: c['blocks'].pop(len(c['blocks']) // 2)),
+                   '2. one block removed', False))
+results.append(run(variant('twist_0100.json.gz', lambda c: c.update(lam=str(Fr(49, 625) + Fr(1, 10 ** 9)))),
+                   '3. level raised by 1e-9', False))
+results.append(run(variant('twist_1020.json.gz', lambda c: c.update(cubic=[1, 0, 3, 0])),
+                   '4. certificate relabelled with the cubic (1,0,3,0)', False))
 
-c = copy.deepcopy(base)
-c['blocks'][3]['S'] = [[dump([-x for x in parse(e)]) for e in r] for r in c['blocks'][3]['S']]
-results.append(run(c, '5. one Gram matrix negated', False))
 
-c = copy.deepcopy(base)
-bi = max(range(len(c['blocks'])), key=lambda i: len(c['blocks'][i]['S']))
-D = kernel_direction(c['blocks'][bi])
-S = [[parse(e) for e in r] for r in c['blocks'][bi]['S']]
-Sn = np.array([[cplx(e) for e in r] for r in S])
-Dn = np.array([[cplx(e) for e in r] for r in D])
-ev = np.linalg.eigvalsh(Dn)
-t = Fr(int(np.ceil(2 * np.linalg.eigvalsh(Sn)[-1] / max(-ev[0], ev[-1]))) + 1)
-if -ev[0] < ev[-1]:
-    t = -t
-S2 = [[addv(S[i][j], [t * x for x in D[i][j]]) for j in range(len(S))] for i in range(len(S))]
-assert np.linalg.eigvalsh(np.array([[cplx(e) for e in r] for r in S2]))[0] < 0
-c['blocks'][bi]['S'] = [[dump(e) for e in r] for r in S2]
-results.append(run(c, '6. exact identity kept, one Gram matrix made indefinite', False))
+def c5(c):
+    c['blocks'][3]['S'] = [[dump([-x for x in parse(e)]) for e in r] for r in c['blocks'][3]['S']]
+results.append(run(variant('twist_0010.json.gz', c5), '5. one Gram matrix negated', False))
 
-c = copy.deepcopy(base)
-bi = next(i for i, b in enumerate(c['blocks'])
-          if any(conj(parse(e)) != parse(e) for v in b['V'] for e in v))
-c['blocks'][bi]['V'] = [[dump(conj(parse(e))) for e in v] for v in c['blocks'][bi]['V']]
-results.append(run(c, '7. one block\'s V replaced by its complex conjugate', False))
+
+def c6(c):
+    bi = max(range(len(c['blocks'])), key=lambda i: len(c['blocks'][i]['S']))
+    D = kernel_direction(c['blocks'][bi])
+    S = [[parse(e) for e in r] for r in c['blocks'][bi]['S']]
+    Sn = np.array([[cplx(e) for e in r] for r in S])
+    Dn = np.array([[cplx(e) for e in r] for r in D])
+    ev = np.linalg.eigvalsh(Dn)
+    t = Fr(int(np.ceil(2 * np.linalg.eigvalsh(Sn)[-1] / max(-ev[0], ev[-1]))) + 1)
+    if -ev[0] < ev[-1]:
+        t = -t
+    S2 = [[addv(S[i][j], [t * x for x in D[i][j]]) for j in range(len(S))] for i in range(len(S))]
+    assert np.linalg.eigvalsh(np.array([[cplx(e) for e in r] for r in S2]))[0] < 0
+    c['blocks'][bi]['S'] = [[dump(e) for e in r] for r in S2]
+results.append(run(variant('twist_1011.json.gz', c6), '6. identity kept, one Gram matrix made indefinite', False))
+
+
+def c7(c):
+    bi = next(i for i, b in enumerate(c['blocks']) if any(conj(parse(e)) != parse(e) for v in b['V'] for e in v))
+    c['blocks'][bi]['V'] = [[dump(conj(parse(e))) for e in v] for v in c['blocks'][bi]['V']]
+results.append(run(variant('twist_1011.json.gz', c7), "7. one block's V replaced by its complex conjugate", False))
+certs = copy.deepcopy(BASE)
+del certs['twist_1000.json.gz']
+results.append(run(certs, '8. the certificate for the orbit of (1,0,0) removed', False))
 
 print('all controls behaved as expected' if all(results) else 'SOME CONTROL FAILED')
 sys.exit(0 if all(results) else 1)
