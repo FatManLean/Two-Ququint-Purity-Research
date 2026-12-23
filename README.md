@@ -6,7 +6,9 @@ Choose any nonempty subset of the 25 coordinates. Give all occupied coordinates 
 
 The computer-assisted argument gives two possible outcomes. The cubic states specified in Section 4 attain **49/625 (0.0784)**. Every other state in this family has purity **strictly above 2/25 (0.08)**. Section 5 also gives a neighborhood of radius 1/48 radians where the conjectured lower bound holds for continuously varying magnitudes and phases.
 
-[Read the proof](SupportGap.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
+**Update, 22 December 2026.** The gap extends to **21/250 (0.084)** and the radius to **1/21**. This is almost sharp: a cubic state with one coordinate removed has purity exactly 581/6912 (0.08406). See [the supplement](tighter-gap/TighterGap.md). Everything below describes the original 2/25 result, which is unchanged.
+
+[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
 
 ## Relation to earlier work
 
