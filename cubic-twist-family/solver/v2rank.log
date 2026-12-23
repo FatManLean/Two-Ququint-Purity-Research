@@ -1,0 +1,7 @@
+block l=2 sector (0, 0) size 15: rank of optimal moments 2 (embedded), rank of minimizer span 2
+block l=2 sector (0, 1) size 5: rank of optimal moments 6 (embedded), rank of minimizer span 6
+block l=2 sector (0, 2) size 10: rank of optimal moments 6 (embedded), rank of minimizer span 6
+block l=2 sector (0, 3) size 10: rank of optimal moments 6 (embedded), rank of minimizer span 6
+block l=2 sector (0, 4) size 5: rank of optimal moments 6 (embedded), rank of minimizer span 6
+block l=2 sector (1, 0) size 9: rank of optimal moments 6 (embedded), rank of minimizer span 6
+blocks 75 with rank mismatch 0

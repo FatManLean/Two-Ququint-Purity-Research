@@ -1,0 +1,32 @@
+0. unchanged certificate                                       ACCEPTED  (expected accept)
+      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (10.1s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 0 mismatches
+1. one Gram entry changed by 1e-30 (stays Hermitian)           REJECTED  (expected reject)
+      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (11.1s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 35 mismatches
+      REJECTED: identity fails on 35 monomials
+2. one block removed                                           REJECTED  (expected reject)
+      [6] exact LDL*: 54 of 54 Gram matrices S_b are positive definite (12.4s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 50 mismatches
+      REJECTED: identity fails on 50 monomials
+3. lambda raised by 1e-9                                       REJECTED  (expected reject)
+      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (10.4s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 70 mismatches
+      REJECTED: lambda is not 49/625; identity fails on 70 monomials
+4. certificate used for another cubic (0,1,0,1)                REJECTED  (expected reject)
+      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (12.7s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 70 mismatches
+      REJECTED: identity fails on 70 monomials
+5. one Gram matrix negated                                     REJECTED  (expected reject)
+      [6] exact LDL*: 54 of 55 Gram matrices S_b are positive definite (11.8s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 100 mismatches
+      REJECTED: a Gram matrix is not positive definite; identity fails on 100 monomials
+6. exact identity kept, one Gram matrix made indefinite        REJECTED  (expected reject)
+      [6] exact LDL*: 54 of 55 Gram matrices S_b are positive definite (6.5s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 0 mismatches
+      REJECTED: a Gram matrix is not positive definite
+7. one block's V replaced by its complex conjugate             REJECTED  (expected reject)
+      [6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (10.4s)
+      [7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 25 mismatches
+      REJECTED: identity fails on 25 monomials
+all controls behaved as expected

@@ -1,0 +1,3 @@
+starts 500   lowest value 0.078400000000   below 49/625 - 1e-9: 0
+runs ending within 1e-7 of 49/625: 500   at one of the 75 listed rays: 500 (75 distinct)   elsewhere: 0
+next local minimum values: []

@@ -1,0 +1,2 @@
+LDL self-test agreed with numpy on 30 random cases
+blocks positive definite: 55 of 55  (6.6s)

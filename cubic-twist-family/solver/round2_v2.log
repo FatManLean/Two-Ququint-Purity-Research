@@ -1,0 +1,4 @@
+sigma2 system residual 5.51e-11, solution norm 5.38e+02
+exact residual: max coordinate 5.406e-10  (1s)
+rank 48  max |correction| 3.448e-12
+exact identity holds: True (15s)

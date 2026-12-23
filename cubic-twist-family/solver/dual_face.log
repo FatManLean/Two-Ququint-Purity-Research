@@ -1,0 +1,10 @@
+blocks kept 55 face sizes [1, 2, 3, 4, 6, 7, 14]
+start phi 2003.971267629813
+it 0 dec 1.50e+03 |g| 1.98e+04
+it 10 dec 3.59e+02 |g| 1.33e+04
+it 20 dec 2.06e+02 |g| 7.16e+03
+it 30 dec 1.25e+02 |g| 3.37e+03
+it 40 dec 4.14e+01 |g| 1.16e+03
+it 50 dec 2.89e-01 |g| 5.94e+01
+it 53 dec -2.55e-16 |g| 3.49e-09
+min eigenvalues of S_b: 0.10279462332061771  max 1390.01265775469

@@ -1,0 +1,12 @@
+[1] Q(w) arithmetic self-tests passed
+[2] certificate: cubic [1, 0, 1, 1]  lambda 49/625  blocks 55
+[3] exact coefficients of P - (49/625) N^4 on the family: 110 monomials (0.1s)
+[4] float check: polynomial matches (1/25) sum_W |<z|W|z>|^4 - (49/625) N^4 at 3 random points
+    equality for d = 0: cubic part (1,0,1,1)
+    equality for d = 3: cubic part (1,0,1,4)
+    equality for d = 4: cubic part (1,0,1,0)
+[5] exact: P = 49/625 at 75 of the 125 unit vectors g(t) = w^{d t^3 + a t + b t^2}/5
+[6] exact LDL*: 55 of 55 Gram matrices S_b are positive definite (9.7s)
+[7] exact identity  P - (49/625) N^4 = (1/10) sum_tau s(tau g):  200 monomials checked, 0 mismatches
+[8] float check: identity holds at 3 random points
+VERIFIED: P(z) >= (49/625) N(z)^4 for every z(s,t) = w^{f(s,t)} g(t), f = [1, 0, 1, 1], g in C^5; equality at the 75 rays of [5].  (9.8s)
