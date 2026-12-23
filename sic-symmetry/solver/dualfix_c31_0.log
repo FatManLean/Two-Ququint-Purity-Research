@@ -1,0 +1,11 @@
+  coords 9  monomial pairs 245025  classes 8393  real parameters 1730  (56s)
+  symmetry group order 160 (unitary part 80)
+  blocks 36 (real 36)  sizes [131, 100, 100, 100, 100, 97, 74, 74, 74, 74]  (82s)
+start scale 36203000.1404355
+    centre it 0 dec 2.23e+01 |g| 1.65e+04
+    centre it 10 dec 3.13e-05 |g| 1.40e+01
+    centre done: it 12 dec 1.72e-20 |g| 7.71e-07
+residual before correction 5.404e-07
+residual after correction 4.719e-11
+smallest Gram eigenvalue ratio 9.838e-08
+wrote cert_c31_0.pkl

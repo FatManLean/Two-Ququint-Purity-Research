@@ -1,0 +1,25 @@
+0. unchanged certificate                                   ACCEPTED (expected accept)
+      blocks 34 (positive definite 34)  maps 200  max coefficient residual 3.25e-10  absorbed 4.71e-13  P >= 0.0800000000
+      <temporary copy>: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+1. level raised to 9/100 (above the relaxation value)      REJECTED (expected reject)
+      blocks 34 (positive definite 34)  maps 200  max coefficient residual 1.50e+02  absorbed 2.33e-01  P >= -0.1428125002
+      <temporary copy>: FAILED  P >= -0.1428125002 on the subspace  (1/13 = 0.0769230769)
+2a. one Gram entry changed by 1e-2: residual absorbed      ACCEPTED (expected accept)
+      blocks 34 (positive definite 34)  maps 200  max coefficient residual 4.24e-03  absorbed 1.75e-05  P >= 0.0799824665
+      <temporary copy>: OK  P >= 0.0799824665 on the subspace  (1/13 = 0.0769230769)
+2b. one Gram entry changed by 3 x its largest entry        REJECTED (expected reject)
+      blocks 34 (positive definite 33)  maps 200  max coefficient residual 2.73e+02  absorbed 1.13e+00  P >= -1.0499720626
+      <temporary copy>: FAILED  P >= -1.0499720626 on the subspace  (1/13 = 0.0769230769)
+3. one Gram matrix negated                                 REJECTED (expected reject)
+      blocks 34 (positive definite 33)  maps 200  max coefficient residual 1.25e+02  absorbed 1.25e-01  P >= -0.0449946882
+      <temporary copy>: FAILED  P >= -0.0449946882 on the subspace  (1/13 = 0.0769230769)
+4. half of the symmetry maps removed                       REJECTED (expected reject)
+      blocks 34 (positive definite 34)  maps 100  max coefficient residual 1.11e+02  absorbed 3.18e-01  P >= -0.2375567010
+      <temporary copy>: FAILED  P >= -0.2375567010 on the subspace  (1/13 = 0.0769230769)
+5. one basis vector changed (different subspace)           REJECTED (expected reject)
+      blocks 34 (positive definite 34)  maps 200  max coefficient residual 1.14e+03  absorbed 1.77e-01  P >= -0.0965998993
+      <temporary copy>: FAILED  P >= -0.0965998993 on the subspace  (1/13 = 0.0769230769)
+6. one block basis scaled by 1.001                         REJECTED (expected reject)
+      blocks 34 (positive definite 34)  maps 200  max coefficient residual 2.50e+00  absorbed 5.25e-03  P >= 0.0747534696
+      <temporary copy>: FAILED  P >= 0.0747534696 on the subspace  (1/13 = 0.0769230769)
+all controls behaved as expected

@@ -1,0 +1,24 @@
+c17_4 dim 6  symmetries found 22  generators used 10
+  coords 6  monomial pairs 15876  classes 2341  real parameters 209  (3s)
+  blocks 75  sizes [35, 24, 20, 20, 20, 20, 20, 20]  (4s)
+  P check: polynomial 0.130964809635  direct 0.130964809635
+  P check: polynomial 0.130192995564  direct 0.130192995564
+  start: P 0.123746  N 1.000000
+  tau 1.46e+04 value 0.097922956385 lower -0.025754959078 dec 1.1e-13 3s
+  tau 5.84e+04 value 0.090706723723 lower 0.059787244857 dec 9.3e-13 4s
+  tau 2.34e+05 value 0.086219787993 lower 0.078489918277 dec -5.8e-11 5s
+  tau 9.35e+05 value 0.084269819324 lower 0.082337351895 dec -1.2e-09 6s
+  tau 3.74e+06 value 0.083822713523 lower 0.083339596666 dec -1.1e-08 7s
+  tau 1.50e+07 value 0.083745005828 lower 0.083624226614 dec -1.0e-07 8s
+  tau 5.98e+07 value 0.083732195920 lower 0.083702001116 dec -1.1e-07 9s
+  tau 2.39e+08 value 0.083729845721 lower 0.083722297020 dec -3.1e-05 11s
+  tau 9.57e+08 value 0.083729335451 lower 0.083727448276 dec -4.8e-04 11s
+  tau 3.83e+09 value 0.083729214904 lower 0.083728743111 dec -6.4e-03 12s
+  tau 1.53e+10 value 0.083729185328 lower 0.083729067380 dec -8.5e-02 12s
+  tau 6.12e+10 value 0.083729177992 lower 0.083729148505 dec -1.9e+00 13s
+  tau 2.45e+11 value 0.083729176154 lower 0.083729168782 dec -1.1e+02 13s
+  tau 9.80e+11 value 0.083729175667 lower 0.083729173824 dec -2.8e+01 14s
+  tau 3.92e+12 value 0.083729175553 lower 0.083729175093 dec -5.3e+00 14s
+  tau 1.57e+13 value 0.083729175479 lower 0.083729175364 dec -4.0e+00 14s
+  tau 6.27e+13 value 0.083729175468 lower 0.083729175440 dec -1.4e+00 15s
+RESULT c17_4 relaxation 0.0837291755   1/13 = 0.0769230769   margin 6.806e-03

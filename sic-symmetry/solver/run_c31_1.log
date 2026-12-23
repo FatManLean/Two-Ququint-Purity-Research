@@ -1,0 +1,12 @@
+c31_1 dim 8  symmetries found 49  generators used 9
+  coords 8  monomial pairs 108900  classes 3660  real parameters 1405  (36s)
+  symmetry group order 240 (unitary part 120)
+  blocks 30 (real 0)  sizes [131, 128, 96, 96, 34, 33, 33, 33, 33, 32]  (51s)
+  P check: polynomial 0.114595355335  direct 0.114595355335
+  P check: polynomial 0.107539188324  direct 0.107539188324
+  start: P 0.111248  N 1.000000
+  tau 1.86e+04 value 0.088039472108 lower -0.023154344584 dec 5.7e-10 205s
+  tau 7.45e+04 value 0.082472777584 lower 0.054674323412 dec 3.6e-12 527s
+  tau 2.98e+05 value 0.080092189146 lower 0.073142575603 dec 8.9e-11 792s
+  tau 1.19e+06 value 0.079390078946 lower 0.077652675560 dec 9.8e-10 1124s
+RESULT c31_1 relaxation 0.0793900789   1/13 = 0.0769230769   margin 2.467e-03

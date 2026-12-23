@@ -14,7 +14,9 @@ The computer-assisted argument gives two possible outcomes. The cubic states spe
 
 **Update, 23 December 2026.** Let $c$ be any polynomial of degree at most 3 on $\mathbb F_5^2$ and $L$ any line through 0. The conjecture holds on the 5-dimensional subspace of states $\omega^{c(x)}g(x)$ with $g$ constant on the cosets of $L$. Every cubic state lies in six of these subspaces. The proof reduces all cases to six exact certificates over $\mathbb Q(\omega)$, with no floating point and no local theorem. See [the twisted family note](cubic-twist-family/Family.md).
 
-[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [Cubic-twisted families](cubic-twist-family/Family.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
+**Update, 23 December 2026.** Any bound above $1/13$ for all states is equivalent to showing that no SIC covariant under the two-ququint Weyl group exists. A new note proves that such a SIC, if it existed, could have no nontrivial unitary Clifford symmetry. The involutions are excluded by a short field-theory argument. The other cases are handled by a computer classification and eight sum-of-squares certificates. In 10,000 random searches over all states, nothing went below $49/625$. See [the SIC symmetry note](sic-symmetry/Symmetry.md).
+
+[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [7-dimensional family](s3-family/Family.md) · [Cubic-twisted families](cubic-twist-family/Family.md) · [SIC symmetry](sic-symmetry/Symmetry.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
 
 ## Relation to earlier work
 

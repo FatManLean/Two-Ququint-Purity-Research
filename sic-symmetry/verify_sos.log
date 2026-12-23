@@ -1,0 +1,20 @@
+    blocks 34 (positive definite 34)  maps 200  max coefficient residual 3.25e-10  absorbed 4.71e-13  P >= 0.0800000000
+certificates/c16_0.npz: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+    blocks 60 (positive definite 60)  maps 500  max coefficient residual 5.37e-10  absorbed 1.49e-12  P >= 0.0800000000
+certificates/c16_2.npz: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+    blocks 60 (positive definite 60)  maps 500  max coefficient residual 3.53e-10  absorbed 9.66e-13  P >= 0.0800000000
+certificates/c16_3.npz: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+    blocks 34 (positive definite 34)  maps 200  max coefficient residual 3.25e-10  absorbed 4.71e-13  P >= 0.0800000000
+certificates/c17_0.npz: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+    blocks 60 (positive definite 60)  maps 500  max coefficient residual 3.53e-10  absorbed 9.61e-13  P >= 0.0800000000
+certificates/c17_1.npz: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+    blocks 60 (positive definite 60)  maps 500  max coefficient residual 3.94e-10  absorbed 1.06e-12  P >= 0.0800000000
+certificates/c17_4.npz: OK  P >= 0.0800000000 on the subspace  (1/13 = 0.0769230769)
+    blocks 36 (positive definite 36)  maps 160  max coefficient residual 1.31e-10  absorbed 7.00e-11  P >= 0.0769499999
+certificates/c31_0.npz: OK  P >= 0.0769499999 on the subspace  (1/13 = 0.0769230769)
+    blocks 30 (positive definite 30)  maps 240  max coefficient residual 2.20e-10  absorbed 5.97e-11  P >= 0.0776054183
+certificates/c31_1.npz: OK  P >= 0.0776054183 on the subspace  (1/13 = 0.0769230769)
+
+real	0m10.194s
+user	0m9.932s
+sys	0m0.182s
