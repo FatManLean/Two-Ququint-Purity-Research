@@ -1,0 +1,35 @@
+classes 5234 match certificate 5s
+class map invariant under AGL(2,5) generators and swap 7s
+L(N^t) > 0;  L(P N^(t-4)) / L(N^t) = 0.07692655887013929  (1/13 = 0.0769230769)  18s
+  random state: purity 0.111514417007374   row on its averaged moments 0.111514417007374   N row 1.000000000000000
+  random state: purity 0.103946135704985   row on its averaged moments 0.103946135704985   N row 1.000000000000002
+  random state: purity 0.114159888291107   row on its averaged moments 0.114159888291107   N row 0.999999999999999
+  l=3 sector    0  orbit size    1  size  5525  positive definite: True  (mu 2.712e-08  rounding bound 3.119e-09)  32s
+  l=3 sector    1  orbit size   60  size  3050  positive definite: True  (mu 8.265e-09  rounding bound 9.835e-10)  34s
+  l=3 sector    5  orbit size   12  size  2225  positive definite: True  (mu 4.399e-09  rounding bound 6.112e-10)  35s
+  l=3 sector   10  orbit size   12  size  3250  positive definite: True  (mu 9.384e-09  rounding bound 1.232e-09)  38s
+  l=3 sector   32  orbit size   40  size  2200  positive definite: True  (mu 4.301e-09  rounding bound 5.256e-10)  39s
+  l=3 sector  125  orbit size  600  size  3099  positive definite: True  (mu 8.533e-09  rounding bound 1.077e-09)  41s
+  l=3 sector  150  orbit size 1200  size  2545  positive definite: True  (mu 5.755e-09  rounding bound 7.270e-10)  42s
+  l=3 sector  175  orbit size 1200  size  2750  positive definite: True  (mu 6.719e-09  rounding bound 8.380e-10)  44s
+  l=4 sector    0  orbit size   25  size  2659  positive definite: True  (mu 6.282e-09  rounding bound 7.479e-10)  45s
+  l=4 sector    1  orbit size 1500  size  2193  positive definite: True  (mu 4.273e-09  rounding bound 5.339e-10)  46s
+  l=4 sector    5  orbit size  300  size  1801  positive definite: True  (mu 2.882e-09  rounding bound 3.687e-10)  47s
+  l=4 sector   10  orbit size  300  size  2457  positive definite: True  (mu 5.364e-09  rounding bound 6.866e-10)  48s
+  l=4 sector   32  orbit size 1000  size  2021  positive definite: True  (mu 3.630e-09  rounding bound 4.562e-10)  49s
+  l=5 sector    0  orbit size   25  size   775  positive definite: True  (mu 5.342e-10  rounding bound 7.452e-11)  49s
+  l=5 sector    1  orbit size 1500  size   905  positive definite: True  (mu 7.282e-10  rounding bound 9.225e-11)  49s
+  l=5 sector    5  orbit size  300  size  1095  positive definite: True  (mu 1.066e-09  rounding bound 1.304e-10)  49s
+  l=5 sector   10  orbit size  300  size   845  positive definite: True  (mu 6.349e-10  rounding bound 7.890e-11)  49s
+  l=5 sector   32  orbit size 1000  size  1010  positive definite: True  (mu 9.069e-10  rounding bound 1.153e-10)  49s
+  l=6 sector    0  orbit size   25  size   159  positive definite: True  (mu 2.260e-11  rounding bound 2.801e-12)  50s
+  l=6 sector    1  orbit size 1500  size   179  positive definite: True  (mu 2.862e-11  rounding bound 3.730e-12)  50s
+  l=6 sector    5  orbit size  300  size   218  positive definite: True  (mu 4.240e-11  rounding bound 5.670e-12)  50s
+  l=6 sector   10  orbit size  300  size   173  positive definite: True  (mu 2.674e-11  rounding bound 3.485e-12)  50s
+  l=6 sector   32  orbit size 1000  size   204  positive definite: True  (mu 3.714e-11  rounding bound 4.482e-12)  50s
+ALL BLOCKS POSITIVE DEFINITE
+Hence no identity  P N^2 - c N^6 = sum of squares of real forms  exists for c > 0.076926558870 (exact value 1816377016254179215/23611832414347673167)
+
+real	0m49.975s
+user	1m17.263s
+sys	0m1.686s

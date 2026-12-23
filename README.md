@@ -8,7 +8,9 @@ The computer-assisted argument gives two possible outcomes. The cubic states spe
 
 **Update, 22 December 2026.** The gap extends to **21/250 (0.084)** and the radius to **1/21**. This is almost sharp: a cubic state with one coordinate removed has purity exactly 581/6912 (0.08406). See [the supplement](tighter-gap/TighterGap.md). Everything below describes the original 2/25 result, which is unchanged.
 
-[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
+**Update, 23 December 2026.** For the conjecture itself, a degree-12 sum-of-squares certificate of the form P N^2 - c N^6 cannot prove more than 0.0769266, barely above the known bound 1/13. This is checked by a computer-verified obstruction. See [the barrier note](sos-barrier/Barrier.md).
+
+[Read the proof](SupportGap.md) · [Tighter gap](tighter-gap/TighterGap.md) · [Degree-12 barrier](sos-barrier/Barrier.md) · [Original problem](https://lefttosolve.com/physics/p/two-ququint-maximal-stabilizer-entropy) · [Verification output](proof.log)
 
 ## Relation to earlier work
 
