@@ -1,4 +1,4 @@
-// Modified from independent_scan.cpp (MIT, FatManLean): cutoff 21/250, supports 7 and up, completions also for grids with holes.
+// Modified from independent_scan.cpp (CC BY 4.0, FatManLean): cutoff 21/250, supports 7 and up, completions also for grids with holes.
 // Independent directional scan (own code). Gauges: translations fixed on the first two moving rows in
 // ascending y, slopes fixed on the LAST two rows with >= 2 points. Exact arithmetic in Z[sqrt5].
 #include <bits/stdc++.h>
