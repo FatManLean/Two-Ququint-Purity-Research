@@ -86,4 +86,4 @@ The coverage audit uses the same mathematical decomposition as the main proof. I
 
 ## License
 
-Code: [MIT](LICENSE-MIT). Data files and logs: CC BY 4.0. See [LICENSE](LICENSE) for scope. The written proof is not covered by these licenses.
+Papers, notes and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so anyone may share, adapt and build on them with credit. Code: [MIT](LICENSE-MIT). See [LICENSE](LICENSE) for the suggested attribution.
