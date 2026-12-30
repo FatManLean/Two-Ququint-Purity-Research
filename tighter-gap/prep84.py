@@ -1,4 +1,4 @@
-# Modified from independent_prep.py (CC BY 4.0, FatManLean): cutoff raised from 2/25 to 21/250 and supports 7 and up included. Writes data84.txt.
+# Modified from independent_prep.py (Apache 2.0, FatManLean): cutoff raised from 2/25 to 21/250 and supports 7 and up included. Writes data84.txt.
 # Independent data preparation (own conventions): canonical row = lexicographic MAX over row-affine
 # adjustments; translation representative = lexicographic MIN canonical translate; labels = sorted signatures.
 import itertools as it, numpy as np

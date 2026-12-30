@@ -86,4 +86,4 @@ The coverage audit uses the same mathematical decomposition as the main proof. I
 
 ## License
 
-Everything in this repository, including the papers, notes, data and code, is licensed under [CC BY 4.0](LICENSE) (Creative Commons Attribution 4.0 International). Anyone may share, adapt and build on it for any purpose, with credit. Suggested attribution: FatManLean (2026), Two-Ququint-Purity-Research, https://github.com/FatManLean/Two-Ququint-Purity-Research, CC BY 4.0.
+Everything in this repository, including the papers, notes, data and code, is licensed under [Apache License 2.0](LICENSE). Anyone may use, copy, modify and distribute it for any purpose under the terms of that license, with credit. Suggested attribution: FatManLean (2026), Two-Ququint-Purity-Research, https://github.com/FatManLean/Two-Ququint-Purity-Research, Apache 2.0.
